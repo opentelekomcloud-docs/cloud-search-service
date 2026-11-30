@@ -46,7 +46,7 @@ The lifecycle of Elasticsearch clusters is implemented using the Index State Man
 
    .. note::
 
-      The initialized index uses a copy of this policy. The policy update will not take effect on the index.
+      The initialized index uses a copy of this policy. Any policy update will not be applied to the index.
 
 4. After the policy is modified, call the **change_policy** API to update the policy.
 

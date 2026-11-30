@@ -21,7 +21,7 @@ When you perform vector search on a nested field, the following process happens:
 Constraints
 -----------
 
--  Only Elasticsearch 7.10.2 and OpenSearch 2.19.0 clusters support vector search with nested fields.
+-  Nested vector search is supported only in Elasticsearch 7.10.2, OpenSearch 2.19.0, and OpenSearch 3.4.0 (image version 3.4.0_26.6.0_xxx or later).
 -  Nested fields increase the total number of documents. For a large-scale dataset, you should carefully evaluate this operational overhead.
 -  Rescore query cannot be implemented for nested fields through the rescore statement. Only the query.vector statement (see :ref:`Standard Vector Query <en-us_topic_0000002555376597__en-us_topic_0000001268154489_section344710865418>`) can be used to do that.
 

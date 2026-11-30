@@ -24,4 +24,4 @@ CSS uses network isolation in addition to various host and data security measure
 
 -  Data security
 
-   CSS uses multiple replicas, cross-AZ deployment of clusters, and third-party (OBS) backup of index data to ensure the security of user data.
+   CSS uses multiple replicas, cross-AZ deployment of clusters, and third-party (OBS) index backup to ensure user data security.

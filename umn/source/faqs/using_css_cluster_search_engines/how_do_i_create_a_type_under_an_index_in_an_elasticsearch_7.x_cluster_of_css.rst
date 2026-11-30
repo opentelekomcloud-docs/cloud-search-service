@@ -24,7 +24,7 @@ If you need to use types, add **include_type_name=true** to the command. Only a 
      }
    }
 
-After a multi-type index is created, run the following command to write data into it:
+After an index is created, run the following command to write data in it:
 
 .. code-block:: text
 

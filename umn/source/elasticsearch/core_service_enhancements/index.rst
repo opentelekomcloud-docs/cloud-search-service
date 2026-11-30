@@ -13,6 +13,8 @@ Core Service Enhancements
 -  :ref:`Configuring Flow Control 1.0 <css_01_0140>`
 -  :ref:`Configuring Query Traffic Isolation <css_01_0122>`
 -  :ref:`Configuring Large Query Isolation <css_01_0132>`
+-  :ref:`Configuring the Kibana Query Response Circuit Breaker <css_01_0184>`
+-  :ref:`Configuring Automatic Retry for Failed Shard Allocation <css_01_0187>`
 -  :ref:`Enhancing Data Ingestion Performance <css_01_0228>`
 -  :ref:`Configuring Enhanced Aggregation <css_01_0173>`
 -  :ref:`Enabling the Index Recycle Bin <css_01_0249>`
@@ -30,6 +32,8 @@ Core Service Enhancements
    configuring_flow_control_1.0
    configuring_query_traffic_isolation
    configuring_large_query_isolation
+   configuring_the_kibana_query_response_circuit_breaker
+   configuring_automatic_retry_for_failed_shard_allocation
    enhancing_data_ingestion_performance
    configuring_enhanced_aggregation
    enabling_the_index_recycle_bin

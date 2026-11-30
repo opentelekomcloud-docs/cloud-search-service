@@ -18,7 +18,6 @@ OpenSearch
 -  :ref:`Monitoring <css_01_0212>`
 -  :ref:`Managing Logs <css_01_0157>`
 -  :ref:`Managing Alarms <css_01_0161>`
--  :ref:`Intelligent Diagnostics <css_01_0400>`
 -  :ref:`Managing Cluster Changes <css_01_0208>`
 -  :ref:`Backup and Restoration <css_01_0297>`
 -  :ref:`Managing Clusters <css_01_0274>`
@@ -40,7 +39,6 @@ OpenSearch
    monitoring/index
    managing_logs/index
    managing_alarms/index
-   intelligent_diagnostics
    managing_cluster_changes/index
    backup_and_restoration/index
    managing_clusters/index

@@ -94,7 +94,7 @@ For Elasticsearch and OpenSearch clusters, the default number of index replicas 
 
 -  Set the number of replicas for new indexes using a template:
 
-   **curl -XPUT http://ip:9200/_template/templatename -d '{ "template": "*", "settings": {"number_of_replicas": 2}}'**
+   **curl -XPUT http://ip:9200/_template/templatename -d '{ "index_patterns": "*", "settings": {"number_of_replicas": 2}}'**
 
 where, **ip** indicates the private IP address of the cluster; **index_name** indicates the index name; **templatename** indicates the template name; **template** indicates the index name matching rule (meaning the template will automatically apply to indexes that match this rule. The asterisk (``*``) indicates that the template will apply to all new indexes); and **number_of_replicas** indicates the number of index replicas to change to. In this example, the number of index replicas is changed to 2.
 

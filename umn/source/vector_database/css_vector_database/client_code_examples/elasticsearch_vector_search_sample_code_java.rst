@@ -10,7 +10,7 @@ The CSS vector database is fully compatible with the native Elasticsearch Java c
 Prerequisites
 -------------
 
-Java dependencies have been installed on the server. Sample code in Maven mode:
+Java client dependencies have been installed on the server. Sample code in Maven mode:
 
 .. code-block::
 

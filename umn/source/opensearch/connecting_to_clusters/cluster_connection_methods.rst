@@ -37,7 +37,7 @@ Select an appropriate connection method based on your role and use scenario.
 Obtaining the cluster access address
 ------------------------------------
 
-After a cluster is deployed (for details, see :ref:`Overview <css_01_0169>`), to connect to it via a client, you must first obtain its access address. :ref:`Table 2 <en-us_topic_0000001992165561__table1347204518562>` describes how to obtain the cluster address under different networking modes.
+After the network is configured for a cluster (), to connect to it via a client, you must first obtain its access address. :ref:`Table 2 <en-us_topic_0000001992165561__table1347204518562>` describes how to obtain the cluster address under different networking modes.
 
 .. _en-us_topic_0000001992165561__table1347204518562:
 

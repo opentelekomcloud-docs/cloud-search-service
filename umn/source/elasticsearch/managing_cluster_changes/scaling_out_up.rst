@@ -48,6 +48,8 @@ Constraints
 
 -  The node storage capacity of a cluster can only be increased—not decreased. Select an appropriate node storage capacity based on the data volume and projected data growth.
 
+-  You cannot increase the number of nodes and node storage capacity for a cluster at the same time.
+
 -  The storage capacity of the master and client nodes in a cluster cannot be expanded.
 
 -  The storage capacity of data nodes that use local disks cannot be expanded.
@@ -65,18 +67,18 @@ Constraints
 
    .. table:: **Table 2** Node quantity ranges
 
-      +-----------------------------------+---------------------------------------------------+
-      | Node Type                         | Value Range                                       |
-      +===================================+===================================================+
-      | Data nodes                        | -  Without master nodes: 1 to 32                  |
-      |                                   | -  With master nodes: 1 to 200                    |
-      +-----------------------------------+---------------------------------------------------+
-      | Master nodes                      | 3, 5, 7, or 9 (must be an odd number from 3 to 9) |
-      +-----------------------------------+---------------------------------------------------+
-      | Client nodes                      | 1~64                                              |
-      +-----------------------------------+---------------------------------------------------+
-      | Cold data nodes                   | 1-32                                              |
-      +-----------------------------------+---------------------------------------------------+
+      +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+      | Node Type                         | Value Range                                                                                                                                                                                                             |
+      +===================================+=========================================================================================================================================================================================================================+
+      | Data nodes                        | -  Without master nodes: 1 to 32                                                                                                                                                                                        |
+      |                                   | -  With master nodes: 1 to 200 (If the combined number of data nodes and cold data nodes exceeds 100, you are advised to select a flavor with at least 16 vCPUs. This helps ensure optimal read and write performance.) |
+      +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+      | Master nodes                      | 3, 5, 7, or 9 (must be an odd number from 3 to 9)                                                                                                                                                                       |
+      +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+      | Client nodes                      | 1~64                                                                                                                                                                                                                    |
+      +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+      | Cold data nodes                   | 1-32                                                                                                                                                                                                                    |
+      +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 Change Impact
 -------------
@@ -87,9 +89,9 @@ Expanding the storage capacity of cluster nodes (vertical scaling) does not impa
 
 -  Impact on performance
 
-   Adding new nodes does not interrupt services. However, after new nodes are added, data shards need to be redistributed to these nodes to balance the load, and this process will consume I/O performance. This is why you are advised to perform the operation during off-peak hours.
+   Adding new nodes does not interrupt services. However, after new nodes are added, data shards need to be redistributed to these nodes to balance the load. This process consumes significant I/O resources. Therefore, you are advised to perform this operation during off-peak hours. You can adjust the data migration rate as needed using **indices.recovery.max_bytes_per_sec** (Default value = Number of CPU cores x 8 MB).
 
-   To minimize this impact, it is advisable to adjust the data migration rate based on the cluster's traffic cycle: increase the data migration rate during off-peak hours to shorten the task duration, and decrease it **before** peak hours arrive to ensure optimal cluster performance. The data migration rate is determined by the **indices.recovery.max_bytes_per_sec** parameter. The default value of this parameter is the number of vCPUs multiplied by 8 MB. For example, for four vCPUs, the data migration rate is 32 MB/s. You can adjust it based on the service requirements.
+   To limit the impact of large-scale data migration on cluster performance, adjust the data migration rate to match the cluster's traffic cycle: Increase the rate during off-peak hours to shorten the task duration, and reduce it **before** peak hours begin to ensure optimal cluster performance. Run the following command to adjust the data migration rate using **indices.recovery.max_bytes_per_sec**:
 
    .. code-block:: text
 
@@ -129,18 +131,19 @@ If a cluster experiences rapid data growth or sustained high memory usage, you m
 
    .. table:: **Table 3** Adding more nodes or increasing node storage capacity
 
-      +-----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-      | Parameter                         | Description                                                                                                                                                                 |
-      +===================================+=============================================================================================================================================================================+
-      | Action                            | Select **Scale out**.                                                                                                                                                       |
-      +-----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-      | Resources                         | Quantities of resources added.                                                                                                                                              |
-      +-----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-      | Nodes                             | Increase the number of nodes and node storage capacity in the **Nodes** and **Node Storage Type** columns. You can change multiple node types at the same time.             |
-      |                                   |                                                                                                                                                                             |
-      |                                   | -  For the range of node quantities supported by each node type, see :ref:`Constraints <en-us_topic_0000001938218180__en-us_topic_0000001285669680_section12477125117522>`. |
-      |                                   | -  The value range of node storage capacity is determined by the node flavor you select. The value must be divisible by 20.                                                 |
-      +-----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+      +-----------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+      | Parameter                         | Description                                                                                                                                                                                                                        |
+      +===================================+====================================================================================================================================================================================================================================+
+      | Action                            | Select **Scale out**.                                                                                                                                                                                                              |
+      +-----------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+      | Resources                         | Quantities of resources added.                                                                                                                                                                                                     |
+      +-----------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+      | Nodes                             | -  Select the node type you want to scale in the **Node Type** column. Only one node type can be selected at a time.                                                                                                               |
+      |                                   | -  In the **Nodes** column, increase the number of nodes. For the range of node quantities supported by each node type, see :ref:`Constraints <en-us_topic_0000001938218180__en-us_topic_0000001285669680_section12477125117522>`. |
+      |                                   | -  In the **Node Storage Type** column, increase the node storage capacity. The value range of node storage capacity is determined by the node flavor you select. The value must be divisible by 20.                               |
+      |                                   |                                                                                                                                                                                                                                    |
+      |                                   | You cannot increase the number of nodes and node storage capacity for a cluster at the same time.                                                                                                                                  |
+      +-----------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 #. Click **Next**.
 #. Confirm the information and click **Submit**.

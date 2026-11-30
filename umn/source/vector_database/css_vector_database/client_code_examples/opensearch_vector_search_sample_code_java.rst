@@ -10,11 +10,11 @@ The CSS vector database is fully compatible with the native Python Java client. 
 Prerequisites
 -------------
 
-Java dependencies have been installed on the server. Sample code in Maven mode:
+Java client dependencies have been installed on the server. Sample code in Maven mode:
 
 .. code-block::
 
-   // OpenSearch 2.19.0
+   // OpenSearch 2.19.0 and OpenSearch 3.4.0 (image version 3.4.0_26.6.0_xxx or later)
    <dependency>
        <groupId>org.opensearch.client</groupId>
        <artifactId>opensearch-rest-high-level-client</artifactId>
@@ -31,7 +31,7 @@ Java dependencies have been installed on the server. Sample code in Maven mode:
 Sample Code (2.19.0)
 --------------------
 
-Applicable version: OpenSearch 2.19.0
+Applicable version: OpenSearch 2.19.0 and OpenSearch 3.4.0 (image version 3.4.0_26.6.0_xxx or later)
 
 ::
 
@@ -141,7 +141,7 @@ Applicable version: OpenSearch 2.19.0
                    "    \"my_vector\": {" +
                    "      \"type\": \"vector\"," +      // Set this field as the vector type.
                    "      \"indexing\": \"true\"," +    // Enable index acceleration.
-                   "      \"dimension\": \"2\"," +      // Vector index
+                   "      \"dimension\": \"2\"," +      // Vector dimensions
                    "      \"metric\": \"euclidean\"," + // Similarity metric
                    "      \"algorithm\": \"GRAPH\"" +   // Index algorithm
                    "    }" +
@@ -168,7 +168,7 @@ Applicable version: OpenSearch 2.19.0
                System.out.println("write bulk to " + index + " success");
            }
 
-           // Optional. Elasticsearch will refresh it by default.
+           // Optional. OpenSearch will refresh it by default.
            client.indices().refresh(new RefreshRequest(index), RequestOptions.DEFAULT);
        }
 
@@ -362,7 +362,7 @@ Applicable version: OpenSearch 1.3.6
                    "    \"my_vector\": {" +
                    "      \"type\": \"vector\"," +      // Set this field as the vector type.
                    "      \"indexing\": \"true\"," +    // Enable index acceleration.
-                   "      \"dimension\": \"2\"," +      // Vector index
+                   "      \"dimension\": \"2\"," +      // Vector dimensions
                    "      \"metric\": \"euclidean\"," + // Similarity metric
                    "      \"algorithm\": \"GRAPH\"" +   // Index algorithm
                    "    }" +
@@ -389,7 +389,7 @@ Applicable version: OpenSearch 1.3.6
                System.out.println("write bulk to " + index + " success");
            }
 
-           // Optional. Elasticsearch will refresh it by default.
+           // Optional. OpenSearch will refresh it by default.
            client.indices().refresh(new RefreshRequest(index), RequestOptions.DEFAULT);
        }
 

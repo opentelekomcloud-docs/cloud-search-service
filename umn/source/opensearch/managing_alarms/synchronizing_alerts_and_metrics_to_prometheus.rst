@@ -5,7 +5,7 @@
 Synchronizing Alerts and Metrics to Prometheus
 ==============================================
 
-When building a full-stack monitoring system, O&M teams often use Prometheus to aggregate infrastructure and application metrics. However, business-level data stored in OpenSearch (such as user access patterns, clickstream events, or transaction logs) remains in document form and is not natively available as Prometheus-format time series, hindering unified analysis and alerting in Grafana dashboards. How can we expose OpenSearch aggregation results as Prometheus-compatible time series? CSS OpenSearch clusters address this gap using built-in alerting and notifications plugins, which provide a Prometheus-compatible export channel. Using the Prometheus Pushgateway, they periodically execute queries, transform the results into structured metrics, and push them to the Pushgateway where they can be scraped by Prometheus. This approach enables OpenSearch clusters to act as intelligent metric sources, supporting unified analysis of business and infrastructure data and consistent, threshold-based alerting within a single observability stack.
+When building a full-stack monitoring system, O&M teams often use Prometheus to aggregate infrastructure and application metrics. However, business-level data stored in OpenSearch (such as user access patterns and transaction logs) remains in document form and is not natively available as Prometheus-format time series, hindering unified analysis and alerting in Grafana dashboards. How can we expose OpenSearch aggregation results as Prometheus-compatible time series? CSS OpenSearch clusters address this gap using built-in alerting and notifications plugins, which provide a Prometheus-compatible export channel. Using the Prometheus Pushgateway, they periodically execute queries, transform the results into structured metrics, and push them to the Pushgateway where they can be scraped by Prometheus. This approach enables OpenSearch clusters to act as intelligent metric sources, supporting unified analysis of business and infrastructure data and consistent, threshold-based alerting within a single observability stack.
 
 How the Feature Works
 ---------------------
@@ -29,7 +29,7 @@ For more about the alerting plugin, see `Alerting - OpenSearch Documentation <ht
 Constraints
 -----------
 
--  This feature is available only for OpenSearch 2.19.0 clusters.
+-  Alerts and metrics can be synchronized to Prometheus only when the OpenSearch cluster version is 2.19.0 or 3.4.0 (image version 3.4.0_26.6.0_xxx or later).
 -  The OpenSearch cluster must be able to access the Prometheus Pushgateway endpoint. Prometheus and OpenSearch must be connected. Otherwise, alerts cannot be sent.
 -  Only Gauge-type metrics (used in dashboards) can be synchronized. They include statistical or percentage values that can both increase and decrease.
 

@@ -54,7 +54,7 @@ Before replacing a node, it is essential to assess the potential impacts and rev
 
    -  Use a VPC endpoint or a dedicated load balancer to handle access requests to your cluster, which makes sure that requests are automatically routed to available nodes.
    -  Enable an exponential backoff & retry mechanism on the client (configure three retries).
-   -  Perform this operation during off-peak hours.
+   -  Perform node replacement during off-peak hours.
 
 -  Characteristics of this process
 

@@ -14,6 +14,9 @@ The Python dependency package has been installed on the client. If it is not ins
 
 .. code-block::
 
+   # OpenSearch 3.4.0 (image version 3.4.0_26.6.0_xxx or later)
+   pip install opensearch-py==3.2.0
+
    # OpenSearch 2.19.0
    pip install opensearch-py==2.8.0
 

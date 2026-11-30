@@ -27,7 +27,7 @@ In this example, an ISM policy is created for an OpenSearch cluster. According t
 Constraints
 -----------
 
-Only OpenSearch 1.3.6 and 2.19.0 clusters support decoupled storage and compute.
+Only OpenSearch 1.3.6, 2.19.0, and 3.4.0 clusters support decoupled storage and compute.
 
 Configuring an ISM Policy
 -------------------------

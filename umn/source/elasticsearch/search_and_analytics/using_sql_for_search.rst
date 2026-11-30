@@ -73,7 +73,7 @@ SQL Query Guide
    .. code-block::
 
       curl -XPOST http://<cluster IP address>:9200/_opendistro/_sql \
-        -u <username>:<password> -k \
+        -u <username>:<password> \
         -H 'Content-Type: application/json' \
         -d '{"query": "SELECT * FROM my-index LIMIT 10"}'
 

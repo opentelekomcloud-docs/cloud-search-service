@@ -7,8 +7,8 @@ Using OpenSearch for Data Search
 
 This section provides an example of how an e-commerce website uses a CSS OpenSearch cluster to implement a product search function, including creating indexes, importing data, and searching for data.
 
-Scenario Description
---------------------
+Scenarios
+---------
 
 A women's clothing brand runs an e-commerce website. It has been using traditional databases to power a product search function on this website. However, as the website traffic increases, these traditional databases are struggling to keep up, leading to slow responses and low search accuracy. To improve shopping experience for customers, the e-commerce website plans to use Cloud Search Service (CSS) to provide the product search function.
 

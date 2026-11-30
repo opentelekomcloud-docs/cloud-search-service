@@ -28,10 +28,10 @@ Analyze the logs of Elastic Load Balance (ELB), servers, containers, and applica
 Database Query Acceleration
 ---------------------------
 
-CSS can be used to accelerate database queries. E-commerce and logistics companies have to respond to a huge number of concurrent order queries within a short period of time. Relational databases, although having good transaction atomicity, are weak in transaction processing, and can rely on CSS to enhance OLTP and OLAP capabilities.
+CSS can be used to accelerate database queries. For example, e-commerce and logistics order queries demand high concurrency, massive throughput, and low latency. While relational databases excel at transactional atomicity, they frequently struggle under the dual strain of complex analytical queries and high-frequency search traffic. Introducing CSS as an auxiliary database offloads these search and analytics workloads, maximizing overall system performance.
 
 -  High performance: Retrieve data from hundreds of millions of records within milliseconds. Text, time, numeric, and spatial data types are supported.
--  High scalability: CSS can be scaled to have over 200 data nodes and over 1000 columns.
+-  High scalability: CSS can be scaled to a maximum of 200 data nodes and over 1000 columns.
 -  Zero service interruption: The rolling restart and dual-copy mechanisms can avoid service interruption in case of specifications change or configuration update.
 
 Vector Search

@@ -15,7 +15,7 @@ The OpenSearch Query DSL is a JSON-based query language that defines the structu
 -  Query context: In the query context, a query clause answers the question "How well does this document match this query clause?" Besides deciding whether or not the document matches, the query clause also calculates a relevance score in the **\_score** metadata field. One example of such query clauses: match.
 -  In a filter context, a query clause answers the question "Does this document match this query clause?" The answer is a simple Yes or No. No scores are calculated, but frequently used filters will be cached automatically by OpenSearch, to speed up performance. Examples of such queries: term and range.
 
-DSL queries are usually executed in Dev Tools of OpenSearch Dashboards. Both the request body and returned information are in JSON.
+DSL queries are executed in Dev Tools of OpenSearch Dashboards. Both the request body and returned information are in JSON.
 
 This topic lists some of the most commonly used DSL query clauses. For more, see `Query DSL <https://opensearch.org/docs/latest/query-dsl/>`__.
 
@@ -107,7 +107,7 @@ For example, run the following command to count how many times different titles 
 
 The reason for using **title.keyword** is as follows:
 
--  Text fields are used for full-text retrieval (they undergo tokenization). For example, "Hello World" will be split into "hello" and "world". If you attempt to aggregate on a text field directly, an error (Fielddata is disabled) will be return. This is because it is an extremely memory-intensive operation.
+-  Text fields are used for full-text retrieval (they undergo tokenization). For example, "Hello World" will be split into "hello" and "world". If you attempt to aggregate on a text field directly, an error (Fielddata is disabled) will be returned. This is because it is an extremely memory-intensive operation.
 -  Keyword fields are used for exact match and aggregations. It keeps "Hello World" as a single value.
 
 By default, the cluster automatically creates multi-fields for strings. That means **title** is used for search, and **title.keyword** for aggregations.

@@ -37,7 +37,7 @@ To balance performance and functionality, CSS provides four ingestion performanc
 Constraints
 -----------
 
-Only OpenSearch 1.3.6 and 2.19.0 clusters support data ingestion performance enhancement.
+Ingestion performance enhancement is supported only in OpenSearch 1.3.6, 2.19.0, and 3.4.0 (image version 3.4.0_26.6.0_xxx or later).
 
 Logging In to OpenSearch Dashboards
 -----------------------------------

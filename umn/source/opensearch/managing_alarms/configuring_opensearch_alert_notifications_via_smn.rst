@@ -29,10 +29,10 @@ For more about the alerting plugin, see `Alerting - OpenSearch Documentation <ht
 Constraints
 -----------
 
-Only OpenSearch 1.3.6 and 2.19.0 clusters provide a built-in alerting plugin. Only clusters of these versions support alert notification via SMN.
+Only OpenSearch 1.3.6, 2.19.0, and 3.4.0 clusters provide a built-in alerting plugin. Only clusters of these versions support alert notification via SMN.
 
 -  The OpenSearch alerting plugin (opensearch-alerting) is built into OpenSearch 1.3.6 clusters. This plugin consists of three components: **Alerts**, **Monitors**, and **Destinations**. CSS integrates the SMN service in the **Destinations** component, allowing it to send alert notifications to the SMN service as a destination.
--  Both the open-source OpenSearch alerting plugin (opensearch-alerting) and OpenSearch notifications plugin (opensearch-notifications and opensearch-notifications-core) are built into OpenSearch 2.19.0 clusters. The Destinations component of the OpenSearch alerting plugin is now an independent notification plugin that manages notification channels. CSS integrates the SMN service in its **Notifications** component, so it can use SMN as a notification channel.
+-  Both the open-source OpenSearch alerting plugin (opensearch-alerting) and OpenSearch notifications plugin (opensearch-notifications and opensearch-notifications-core) are built into OpenSearch 2.19.0 and 3.4.0 clusters (image version 3.4.0_26.6.0_xxx or later). The Destinations component of the OpenSearch alerting plugin is now an independent notification plugin that manages notification channels. CSS integrates the SMN service in its **Notifications** component, so it can use SMN as a notification channel.
 
 .. _en-us_topic_0000001938218372__section14330827195719:
 
@@ -62,11 +62,15 @@ Preparations
 
    c. On the **Service Authorization** page, click **Create Agency** for SMN. In the dialog box displayed, confirm that the agency is successfully created.
 
-      -  If an agency has already been created, the message "The css_smn_agency already exists. Please check the agency permission." is displayed in the upper right corner.
+      -  If an agency has already been created, the message "The css_smn_agency already exists. Please check the agency permission." is displayed in the upper right corner, indicating SMN access has been granted to CSS.
       -  If you do not have the permission to create an agency, an error message is displayed in the upper right corner indicating "no permission", in which case, check that the administrator account has been assigned the necessary IAM permissions.
 
-Configuring Alert Notifications via SMN (OpenSearch 2.19.0)
------------------------------------------------------------
+Configuring Alert Notifications via SMN (OpenSearch 2.19.0 or 3.4.0)
+--------------------------------------------------------------------
+
+.. caution::
+
+   For OpenSearch 3.4.0, the image version must be 3.4.0_26.6.0_xxx or later to support alert notifications via SMN.
 
 #. Log in to the CSS management console.
 

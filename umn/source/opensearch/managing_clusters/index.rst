@@ -7,7 +7,7 @@ Managing Clusters
 
 -  :ref:`Viewing Cluster Details <css_01_0276>`
 -  :ref:`Checking Default Cluster Plugins <css_01_0172>`
--  :ref:`Modifying Cluster Parameters (YML) <css_01_0316>`
+-  :ref:`Modifying Cluster Parameters <css_01_0316>`
 -  :ref:`Managing Cluster Tags <css_01_0277>`
 -  :ref:`Associating a Cluster with an Enterprise Project <css_01_0285>`
 -  :ref:`Restarting a Cluster <css_01_0286>`
@@ -19,7 +19,7 @@ Managing Clusters
 
    viewing_cluster_details
    checking_default_cluster_plugins
-   modifying_cluster_parameters_yml
+   modifying_cluster_parameters
    managing_cluster_tags
    associating_a_cluster_with_an_enterprise_project
    restarting_a_cluster

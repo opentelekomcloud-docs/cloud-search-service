@@ -112,10 +112,7 @@ To manage deployed policies, choose **Index Management > Managed Indices** or **
 
 A lifecycle policy can be configured to enable automatic index rollover, that is, automatically creating a new index when an existing index meets certain conditions (for example, when it reaches a predefined age in terms of days). The new index then receives subsequent writes. By default, even if an existing index contains no documents, new indexes are still created. Over time, this can result in a large number of empty indexes. To prevent this, CSS allows you to disable automatic rollover for empty indexes. This is achieved by configuring a lifecycle policy to allow automatic rollover only for indexes that contain documents. By doing so, you can prevent excessive empty indexes from being created, thus optimizing storage utilization and enhancing overall system efficiency.
 
-This feature is supported only when an OpenSearch cluster meets the following conditions:
-
--  Cluster version: 1.3.6 or 2.19.0
--  Image version: x.x.x_25.9.0_xxx or later
+This feature is supported only by the following OpenSearch cluster versions: 1.3.6 (image version: no earlier than x.x.x_25.9.0_xxx), 2.19.0 (image version: no earlier than x.x.x_25.9.0_xxx), or 3.4.0 (image version: no earlier than 3.4.0_26.6.0_xxx).
 
 You can disable automatic rollover for empty indexes at either the index level or the cluster level. Index-level settings take precedence over cluster-level settings. **You must configure this manually.** The commands are as follows:
 
@@ -144,10 +141,7 @@ You can disable automatic rollover for empty indexes at either the index level o
 
 ISM tasks (such as converting hot data to cold data and deleting expired indexes) can fail due to transient cluster issues like resource constraints, node restarts, or network interruptions. To address this, CSS automatically retries (reactivates) failed ISM tasks at configured intervals until they succeed. This ensures the continuity and reliability of ISM tasks.
 
-This feature is supported only when an OpenSearch cluster meets the following conditions:
-
--  Cluster version: 1.3.6 or 2.19.0
--  Image version: x.x.x_25.9.0_xxx or later
+This feature is supported only by the following OpenSearch cluster versions: 1.3.6 (image version: no earlier than x.x.x_25.9.0_xxx), 2.19.0 (image version: no earlier than x.x.x_25.9.0_xxx), or 3.4.0 (image version: no earlier than 3.4.0_26.6.0_xxx).
 
 **Automatic retry of ISM tasks is enabled by default** for OpenSearch clusters that meet the conditions above.
 
@@ -205,7 +199,7 @@ Run the following command to modify automatic retry settings for index lifecycle
 
 -  Non-idempotent operations: The retry begins from where the failure occurred. If the original failure cause persists, retries may fail repeatedly, in which case, manual intervention is required.
 
-   Examples of non-idempotent operations in OpenSearch's ISM tasks: ForceMerge, Notification, Snapshot, and Shrink (only for OpenSearch 2.19.0).
+   Examples of non-idempotent operations in OpenSearch's index lifecycle management tasks: ForceMerge, Notification, Snapshot, and Shrink. Shrink is available only in OpenSearch 2.19.0 and OpenSearch 3.4.0 (image version 3.4.0_26.6.0_xxx or later).
 
 In the **ISM task details API**, CSS has added fields that record ISM task execution details. You can run the following command to check ISM task records, including the total number of failures, failure occurrence time, activation time, and failure causes:
 

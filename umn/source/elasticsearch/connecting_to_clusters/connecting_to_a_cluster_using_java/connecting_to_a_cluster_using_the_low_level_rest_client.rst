@@ -33,9 +33,9 @@ Replace 7.10.2 with the actual Java client version.
 .. code-block::
 
    <dependency>
-    <groupId>org.elasticsearch.client</groupId>
-    <artifactId>elasticsearch-rest-high-level-client</artifactId>
-    <version>7.10.2</version>
+       <groupId>org.elasticsearch.client</groupId>
+       <artifactId>elasticsearch-rest-high-level-client</artifactId>
+       <version>7.10.2</version>
    </dependency>
    <dependency>
        <groupId>org.elasticsearch</groupId>
@@ -246,7 +246,7 @@ Use the Low Level REST Client to connect to a security-mode Elasticsearch cluste
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | protocol                 | Connection protocol, which can be **http** or **https**.                                                   |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
-   | connectTimeout           | Socket connection timeout (in ms).                                                                         |
+   | connectTimeout           | Connection timeout (in ms).                                                                                |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | connectionRequestTimeout | Socket connection request timeout (in ms).                                                                 |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
@@ -417,7 +417,7 @@ Use the Low Level REST Client to connect to a security-mode Elasticsearch cluste
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | protocol                 | Connection protocol. Set this parameter to **https**.                                                      |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
-   | connectTimeout           | Socket connection timeout (in ms).                                                                         |
+   | connectTimeout           | Connection timeout (in ms).                                                                                |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | connectionRequestTimeout | Socket connection request timeout (in ms).                                                                 |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
@@ -586,7 +586,7 @@ Use the High Level REST Client to obtain the Low Level REST Client by calling **
        };
 
        /**
-   * The CustomConnectionKeepAliveStrategy function is used to set the connection keepalive when there are a large number of short connections or when there are not many data requests.
+        * The CustomConnectionKeepAliveStrategy function is used to set the connection keepalive when there are a large number of short connections or when there are not many data requests.
         */
        public static class CustomConnectionKeepAliveStrategy extends DefaultConnectionKeepAliveStrategy {
            public static final CustomConnectionKeepAliveStrategy INSTANCE = new CustomConnectionKeepAliveStrategy();
@@ -700,7 +700,7 @@ Use the High Level REST Client to obtain the Low Level REST Client by calling **
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | protocol                 | Connection protocol, which can be **http** or **https**.                                                   |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
-   | connectTimeout           | Socket connection timeout (in ms).                                                                         |
+   | connectTimeout           | Connection timeout (in ms).                                                                                |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | connectionRequestTimeout | Socket connection request timeout (in ms).                                                                 |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
@@ -900,7 +900,7 @@ Use the High Level REST Client to obtain the Low Level REST Client by calling **
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | protocol                 | Connection protocol. Set this parameter to **https**.                                                      |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
-   | connectTimeout           | Socket connection timeout (in ms).                                                                         |
+   | connectTimeout           | Connection timeout (in ms).                                                                                |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | connectionRequestTimeout | Socket connection request timeout (in ms).                                                                 |
    +--------------------------+------------------------------------------------------------------------------------------------------------+

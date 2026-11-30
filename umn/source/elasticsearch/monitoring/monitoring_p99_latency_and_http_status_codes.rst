@@ -5,18 +5,21 @@
 Monitoring P99 Latency and HTTP Status Codes
 ============================================
 
-Scenario
---------
+During routine O&M or development, you may need to monitor the query performance and API health of your Elasticsearch clusters in real time. Open-source Elasticsearch only provides average latency metrics for this purpose, which cannot reflect the real impact of slow requests on user experience. Additionally, Elasticsearch lacks native statistics on HTTP request status codes, making it difficult to monitor anomalies such as sudden spikes in error rates or frequent rate limiting. To address these issues, CSS introduces P99 latency and HTTP status code monitoring to help you quantify search performance fluctuations, quickly detect API exceptions, and provide data support for capacity planning and troubleshooting.
 
-.. table:: **Table 1** Enhanced monitoring features
+How the Feature Works
+---------------------
 
-   +-------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------+------------------------------------------------------------------------------------------+
-   | Metric            | Description                                                                                                                                                                                                                                                                                                                                               | Cluster Version                           | Details                                                                                  |
-   +===================+===========================================================================================================================================================================================================================================================================================================================================================+===========================================+==========================================================================================+
-   | P99 latency       | Open-source Elasticsearch provides only the average latency metric when monitoring responses to search requests. This may not accurately reflect the actual search performance of a cluster. To improve on this, the P99 latency metric is added in CSS to monitor the 99th percentile latency of each cluster.                                           | Elasticsearch 7.6.2, Elasticsearch 7.10.2 | :ref:`Monitoring P99 Latency <en-us_topic_0000001938377876__section7236204762019>`       |
-   +-------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------+------------------------------------------------------------------------------------------+
-   | HTTP status codes | When you access Elasticsearch through HTTP, you receive HTTP status codes in response to your requests. The native open-source Elasticsearch does not collect statistics on these status codes. To improve on this, HTTP status code monitoring is added in CSS, allowing you to monitor HTTP status codes and get a sense of how the service is running. | Elasticsearch 7.6.2, Elasticsearch 7.10.2 | :ref:`Monitoring HTTP Status Codes <en-us_topic_0000001938377876__section1367052018215>` |
-   +-------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------+------------------------------------------------------------------------------------------+
+P99 latency (99th percentile latency) indicates that 99% of search requests have a response time less than or equal to this value within a specified statistical period. Unlike average latency, P99 latency accurately reflects the actual impact of slow queries on overall service quality. Even if the average latency appears normal, a small number of high-latency requests may still cause noticeable delays for many users. When the difference between P99 latency and the median latency (P50) is large, it usually indicates the presence of severe slow queries or resource contention in the cluster, requiring immediate investigation.
+
+HTTP status code monitoring collects statistics on the HTTP status codes returned by Elasticsearch APIs (such as 200, 201, 400, 404, and 429) to help you understand the service status of the cluster. For example, a sudden increase in client errors (4xx) may indicate that upstream applications are sending invalid requests, while server errors (5xx) may indicate that cluster nodes are in an abnormal state. By continuously tracking status code distributions, you can quickly identify application-side issues and take prompt actions.
+
+Constraints
+-----------
+
+-  Cluster version requirements: Only Elasticsearch 7.6.2 and 7.10.2 support P99 latency and HTTP status code monitoring. The commands for querying HTTP status codes are different between the two versions. Use the appropriate command based on your cluster version.
+-  Data reset: After a cluster restart, all P99 latency statistics (overall, last_one_day, and latest) are cleared.
+-  Approximate calculation: P99 latency is an approximate value rather than an exact measurement. The accuracy is higher for percentiles closer to the boundary (such as P99 and P1).
 
 Logging In to Kibana
 --------------------
@@ -33,79 +36,84 @@ Log in to Kibana and go to the command execution page. Elasticsearch clusters su
 
    The left part of the console is the command input box, and the triangle icon in its upper-right corner is the execution button. The right part shows the execution result.
 
-.. _en-us_topic_0000001938377876__section7236204762019:
-
 Monitoring P99 Latency
 ----------------------
 
-Run the following command to obtain the P99 latency of the current cluster:
+-  **Query the full percentile latency distribution.**
 
-.. code-block:: text
+   Obtain the complete percentile latency distribution of the current cluster to quickly determine whether slow queries exist.
 
-   GET /search/stats/percentile
+   Run the following command:
 
-An example output is as follows:
+   .. code-block:: text
 
-.. code-block::
+      GET /search/stats/percentile
 
-   {
-     "overall" : {
-       "1.0" : 2.0,
-       "5.0" : 2.0,
-       "25.0" : 6.5,
-       "50.0" : 19.5,
-       "75.0" : 111.0,
-       "95.0" : 169.0,
-       "99.0" : 169.0,
-       "max" : 169.0,
-       "min" : 2.0
-     },
-     "last_one_day" : {
-       "1.0" : 2.0,
-       "5.0" : 2.0,
-       "25.0" : 6.5,
-       "50.0" : 19.5,
-       "75.0" : 111.0,
-       "95.0" : 169.0,
-       "99.0" : 169.0,
-       "max" : 169.0,
-       "min" : 2.0
-     },
-     "latest" : {
-       "1.0" : 26.0,
-       "5.0" : 26.0,
-       "25.0" : 26.0,
-       "50.0" : 26.0,
-       "75.0" : 26.0,
-       "95.0" : 26.0,
-       "99.0" : 26.0,
-       "max" : 26.0,
-       "min" : 26.0
-     }
-   }
+   Example response:
 
-.. table:: **Table 2** Response parameters
+   .. code-block::
 
-   +--------------+----------------------------------------------------------------+
-   | Parameter    | Description                                                    |
-   +==============+================================================================+
-   | overall      | Statistics between cluster start and the current time.         |
-   +--------------+----------------------------------------------------------------+
-   | last_one_day | Statistics for the most recent day.                            |
-   +--------------+----------------------------------------------------------------+
-   | latest       | Statistics from the most recent resetting to the current time. |
-   +--------------+----------------------------------------------------------------+
+      {
+        "overall" : {
+          "1.0" : 2.0,
+          "5.0" : 2.0,
+          "25.0" : 6.5,
+          "50.0" : 19.5,
+          "75.0" : 111.0,
+          "95.0" : 169.0,
+          "99.0" : 169.0,
+          "max" : 169.0,
+          "min" : 2.0
+        },
+        "last_one_day" : {
+          "1.0" : 2.0,
+          "5.0" : 2.0,
+          "25.0" : 6.5,
+          "50.0" : 19.5,
+          "75.0" : 111.0,
+          "95.0" : 169.0,
+          "99.0" : 169.0,
+          "max" : 169.0,
+          "min" : 2.0
+        },
+        "latest" : {
+          "1.0" : 26.0,
+          "5.0" : 26.0,
+          "25.0" : 26.0,
+          "50.0" : 26.0,
+          "75.0" : 26.0,
+          "95.0" : 26.0,
+          "99.0" : 26.0,
+          "max" : 26.0,
+          "min" : 26.0
+        }
+      }
 
-.. note::
+   In this example, P99 equals P50, indicating that there are no excessively slow queries.
 
-   -  The calculated P99 latency is an estimation, but it is more precise than the P50 latency.
-   -  When a cluster is restarted, its P99 latency data is cleared, and is re-measured after the cluster restarts successfully.
+   .. table:: **Table 1** Response parameters
 
-The command used for monitoring the P99 latency of clusters can also be used to set other configuration items.
+      +-----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+      | Parameter                         | Description                                                                                                                                                           |
+      +===================================+=======================================================================================================================================================================+
+      | overall                           | Percentile latency distribution of all search requests since the cluster was started. It is used to create a historical overall performance baseline for the cluster. |
+      |                                   |                                                                                                                                                                       |
+      |                                   | The unit is milliseconds (ms), indicating the request latency at each percentile.                                                                                     |
+      +-----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+      | last_one_day                      | Percentile latency distribution in the last 24 hours. It is used for daily inspection and recent performance monitoring.                                              |
+      |                                   |                                                                                                                                                                       |
+      |                                   | The unit is milliseconds (ms), indicating the request latency at each percentile.                                                                                     |
+      +-----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+      | latest                            | Percentile latency distribution since the most recent **reset** operation. It is used to compare and verify performance before and after an O&M operation.            |
+      |                                   |                                                                                                                                                                       |
+      |                                   | The unit is milliseconds (ms), indicating the request latency at each percentile.                                                                                     |
+      +-----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
--  You can customize the percentile of latency to be monitored.
+-  **Query the latency in custom percentiles.**
 
-   For example, run the following command to show the P1, P50, and P90 latency values:
+   Specify the percentiles to query to reduce irrelevant data and focus on specific performance metrics.
+
+   Run the following command to query latency data for the 1st, 50th, and 90th percentiles:
 
    .. code-block:: text
 
@@ -114,15 +122,51 @@ The command used for monitoring the P99 latency of clusters can also be used to 
         "percents": [1, 50, 90]
       }
 
--  You can manually reset the **latest** statistics.
+   The percents array supports any value between 0 and 100. You can specify the percentiles to query based on your service-level agreement (SLA) requirements. For example, if the SLA requires P95 latency to be less than 500 ms, you can focus on monitoring P95.
 
-   Run the following command to reset the **latest** statistics:
+   Example response:
+
+   .. code-block::
+
+      {
+        "overall" : {
+          "1.0" : 0.0,
+          "50.0" : 0.0,
+          "90.0" : 0.0,
+          "max" : 146.0,
+          "min" : 0.0
+        },
+        "last_one_day" : {
+          "1.0" : 0.0,
+          "50.0" : 0.0,
+          "90.0" : 0.0,
+          "max" : 146.0,
+          "min" : 0.0
+        },
+        "latest" : {
+          "1.0" : 0.0,
+          "50.0" : 0.0,
+          "90.0" : 0.0,
+          "max" : 146.0,
+          "min" : 0.0
+        }
+      }
+
+-  **Reset the latest statistics.**
+
+   Before and after a cluster change (such as scaling out or parameter adjustment), reset the latest statistics baseline to accurately compare performance differences.
+
+   Run the following command:
 
    .. code-block:: text
 
       POST /search/stats/reset
 
-   If **ok** is returned, the reset is successful.
+   .. note::
+
+      The reset operation only clears the **latest** statistics. The **overall** and **last_one_day** statistics are not affected.
+
+   Example response:
 
    .. code-block::
 
@@ -132,14 +176,69 @@ The command used for monitoring the P99 latency of clusters can also be used to 
         }
       }
 
-.. _en-us_topic_0000001938377876__section1367052018215:
+   If the status of each node is **ok**, the reset is successful.
 
 Monitoring HTTP Status Codes
 ----------------------------
 
-The command used for monitoring HTTP status codes varies with cluster versions.
+Obtain cumulative HTTP status code statistics for each cluster node to understand request success rates and abnormal distributions.
 
--  In an Elasticsearch 7.6.2 cluster, run the following command to obtain statistics on HTTP status codes:
+-  **Elasticsearch 7.10.2**
+
+   Run the following command:
+
+   .. code-block:: text
+
+      GET /_nodes/stats/http
+
+   Example response:
+
+   .. code-block::
+
+      {
+      ...
+        "cluster_name" : "css-2985",
+        "nodes" : {
+      ...
+          "omvR9_W-TsGApraMApREjA" : {
+      ...
+            "http" : {
+              "current_open" : 4,
+              "total_opened" : 37,
+              "http_code" : {
+                "200" : 25,
+                "201" : 7,
+                "429" : 0,
+                "400" : 3,
+                "404" : 0,
+                "405" : 0
+              },
+              "http_worker_pending_tasks" : {
+                "elasticsearch[css-xxx-ess-esn-1-1][transport_worker][T#1]" : 0,
+                "elasticsearch[css-xxx-ess-esn-1-1][transport_worker][T#2]" : 0
+              }
+            }
+          }
+        }
+      }
+
+   .. table:: **Table 2** Response parameters
+
+      +---------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+      | Parameter                 | Description                                                                                                                                                                            |
+      +===========================+========================================================================================================================================================================================+
+      | current_open              | Number of HTTP connections currently maintained by the node. A continuously high value (for example, greater than 1000) may indicate connection leaks on the client side.              |
+      +---------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+      | total_opened              | Total cumulative number of HTTP connections established by the node since startup. Comparing this value with **current_open** helps evaluate connection reuse efficiency.              |
+      +---------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+      | http_code                 | Cumulative number of requests for each HTTP status code since the node was started.                                                                                                    |
+      +---------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+      | http_worker_pending_tasks | Number of pending tasks for HTTP worker threads. A continuously high number of pending tasks for each transport_worker thread may indicate request processing bottlenecks on the node. |
+      +---------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+-  **Elasticsearch 7.6.2**
+
+   Run the following command:
 
    .. code-block:: text
 
@@ -169,35 +268,47 @@ The command used for monitoring HTTP status codes varies with cluster versions.
             }
        }
 
--  In an Elasticsearch 7.10.2 cluster, run the following command to obtain statistics on HTTP status codes:
+   .. table:: **Table 3** Response parameters
 
-   .. code-block:: text
+      +-----------+-------------------------------------------------------------------------------------+
+      | Parameter | Description                                                                         |
+      +===========+=====================================================================================+
+      | http_code | Cumulative number of requests for each HTTP status code since the node was started. |
+      +-----------+-------------------------------------------------------------------------------------+
 
-      GET _nodes/stats/http
+.. note::
 
-   Example response:
+   **Reference for evaluating cluster health in terms of HTTP status code distribution:**
 
-   .. code-block::
+   -  200/201 account for the vast majority (>95%): Normal.
+   -  A small number of 400 errors (<1%): Acceptable. These usually indicate a small number of client-side syntax errors.
+   -  A small number of 404 errors: Acceptable.
+   -  429 errors continuously increase: The cluster is overloaded and requests are being throttled. Recommended actions:
 
-      {
-      ......
-        "cluster_name" : "css-2985",
-        "nodes" : {
-      ......
-          "omvR9_W-TsGApraMApREjA" : {
-      ......
-            "http" : {
-              "current_open" : 4,
-              "total_opened" : 37,
-              "http_code" : {
-                "200" : 25,
-                "201" : 7,
-                "429" : 0,
-                "400" : 3,
-                "404" : 0,
-                "405" : 0
-              }
-            }
-          }
-        }
-      }
+      -  Check for large queries or full scans.
+      -  Consider scaling out data nodes.
+      -  Consider configuring index-level throttling policies.
+
+   -  400 errors increase significantly: Client code likely contains DSL syntax issues. Check the client code.
+   -  5xx errors occur: Indicates internal cluster errors. Check cluster logs and node status immediately.
+
+Joint Monitoring of P99 Latency and HTTP Status Codes
+-----------------------------------------------------
+
+P99 latency monitoring and HTTP status code monitoring can be used together to quickly locate performance issues. :ref:`Table 4 <en-us_topic_0000001938377876__table263102818416>` lists typical combinations of symptoms and possible causes.
+
+.. _en-us_topic_0000001938377876__table263102818416:
+
+.. table:: **Table 4** Joint monitoring of P99 latency and HTTP status codes
+
+   +---------------------------------------------+---------------------------------------------------------------------------------+--------------------------------------------------------------+
+   | Symptom Combination                         | Possible Cause                                                                  | Recommended Action                                           |
+   +=============================================+=================================================================================+==============================================================+
+   | P99 latency increases + 429 errors increase | Insufficient cluster resources. Slow queries accumulate and trigger throttling. | Optimize slow query DSL statements and consider scaling out. |
+   +---------------------------------------------+---------------------------------------------------------------------------------+--------------------------------------------------------------+
+   | P99 latency increases + 200 OK              | Complex queries or data skew exists.                                            | Enable slow query logs to identify slow queries.             |
+   +---------------------------------------------+---------------------------------------------------------------------------------+--------------------------------------------------------------+
+   | P99 latency is normal + 400 errors increase | The client code is problematic, but it does not yet affect successful requests. | Check client logs and fix DSL syntax errors.                 |
+   +---------------------------------------------+---------------------------------------------------------------------------------+--------------------------------------------------------------+
+   | P99 latency is normal + 429 errors occur    | A traffic spike has occurred, but most requests are not affected.               | Check whether traffic shaping or a scale-out is required.    |
+   +---------------------------------------------+---------------------------------------------------------------------------------+--------------------------------------------------------------+

@@ -82,16 +82,6 @@ Key Operations That Can Be Audited Using CTS
    +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
    | Downloading a security certificate                                                        | cluster       | downloadCert                |
    +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
-   | Changing the subnet of a cluster                                                          | cluster       | changeClusterSubnet         |
-   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
-   | Obtaining a cluster route                                                                 | cluster       | getRoutes                   |
-   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
-   | Updating cluster routes                                                                   | cluster       | updateRoute                 |
-   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
-   | Obtaining private network access control policies                                         | cluster       | getAccessPolicy             |
-   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
-   | Modifying private network access control policies                                         | cluster       | updateAccessPolicy          |
-   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
    | Adding data nodes to a cluster                                                            | cluster       | updateExtendCluster         |
    +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
    | Adding more nodes and storage capacity                                                    | cluster       | updateExtendInstanceStorage |
@@ -134,6 +124,22 @@ Key Operations That Can Be Audited Using CTS
    +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
    | Terminating a failed kernel upgrade or AZ change task                                     | cluster       | abortAction                 |
    +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
+   | Querying all tags                                                                         | cluster       | listClustersTags            |
+   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
+   | Querying the tags of a specified cluster                                                  | cluster       | showClusterTag              |
+   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
+   | Adding tags for a cluster                                                                 | cluster       | createClustersTags          |
+   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
+   | Deleting the tags of a cluster                                                            | cluster       | deleteClustersTags          |
+   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
+   | Adding or deleting cluster tags in batches                                                | cluster       | updateBatchClustersTags     |
+   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
+   | Loading a custom word dictionary                                                          | cluster       | createLoadIkThesaurus       |
+   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
+   | Viewing custom word dictionary configurations                                             | cluster       | showIkThesaurus             |
+   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
+   | Deleting a custom word dictionary                                                         | cluster       | deleteIkThesaurus           |
+   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
    | Enabling or disabling public network access                                               | cluster       | bindOrUnbindPublicIp        |
    +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
    | Enabling public network access                                                            | cluster       | createBindPublic            |
@@ -145,22 +151,6 @@ Key Operations That Can Be Audited Using CTS
    | Enabling the public network access control whitelist                                      | cluster       | startPublicWhitelist        |
    +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
    | Disabling the public network access control whitelist                                     | cluster       | stopPublicWhitelist         |
-   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
-   | Enabling public network access to Kibana                                                  | cluster       | startKibanaPublic           |
-   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
-   | Disabling public network access to Kibana                                                 | cluster       | updateCloseKibana           |
-   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
-   | Modifying the public network bandwidth for Kibana                                         | cluster       | updateAlterKibana           |
-   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
-   | Modifying public network access control for Kibana                                        | cluster       | updatePublicKibanaWhitelist |
-   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
-   | Disabling public network access control for Kibana                                        | cluster       | stopPublicKibanaWhitelist   |
-   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
-   | Modifying the public network bandwidth for the cluster or Kibana                          | cluster       | updateBandWidth             |
-   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
-   | Modifying the public network access control whitelist for the cluster or Kibana           | cluster       | updateWhitelist             |
-   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
-   | Querying the public network or Kibana public network to be unbound                        | cluster       | queryNeedDeleteBandwidth    |
    +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
    | Enabling logging                                                                          | cluster       | startLogs                   |
    +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
@@ -176,7 +166,9 @@ Key Operations That Can Be Audited Using CTS
    +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
    | Disabling automatic log backup                                                            | cluster       | stopLogAutoBackupPolicy     |
    +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
-   | Backing up logs                                                                           | cluster       | createLogBackup             |
+   | Manually backing up logs                                                                  | cluster       | createLogBackup             |
+   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
+   | Configuring automatic log backup                                                          | cluster       | autoCreateLogBackup         |
    +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
    | Querying logs                                                                             | cluster       | showLogBackup               |
    +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
@@ -189,6 +181,8 @@ Key Operations That Can Be Audited Using CTS
    | Modifying the basic settings of a cluster snapshot                                        | cluster       | updateSnapshotSetting       |
    +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
    | Manually creating a snapshot                                                              | snapshot      | createSnapshot              |
+   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
+   | Configuring automatic snapshot creation                                                   | snapshot      | autoCreateSnapshot          |
    +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
    | Restoring a snapshot                                                                      | snapshot      | restoreSnapshot             |
    +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
@@ -244,7 +238,9 @@ Key Operations That Can Be Audited Using CTS
    +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
    | Querying historical reports and details for intelligent diagnostics                       | cluster       | listAiOps                   |
    +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
-   | Creating an intelligent diagnostics task                                                  | cluster       | createAiOps                 |
+   | Manually creating an intelligent diagnostics task                                         | cluster       | createAiOps                 |
+   +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
+   | Automatically creating an intelligent diagnostics task                                    | cluster       | autoCreateAiOps             |
    +-------------------------------------------------------------------------------------------+---------------+-----------------------------+
    | Deleting an intelligent diagnostics task                                                  | cluster       | deleteAiOps                 |
    +-------------------------------------------------------------------------------------------+---------------+-----------------------------+

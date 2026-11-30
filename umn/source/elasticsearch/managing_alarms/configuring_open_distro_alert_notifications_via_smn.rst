@@ -59,7 +59,7 @@ Preparations
 
    c. On the **Service Authorization** page, click **Create Agency** for SMN. In the dialog box displayed, confirm that the agency is successfully created.
 
-      -  If an agency has already been created, the message "The css_smn_agency already exists. Please check the agency permission." is displayed in the upper right corner.
+      -  If an agency has already been created, the message "The css_smn_agency already exists. Please check the agency permission." is displayed in the upper right corner, indicating SMN access has been granted to CSS.
       -  If you do not have the permission to create an agency, an error message is displayed in the upper right corner indicating "no permission", in which case, check that the administrator account has been assigned the necessary IAM permissions.
 
 Configuring Alert Notifications via SMN

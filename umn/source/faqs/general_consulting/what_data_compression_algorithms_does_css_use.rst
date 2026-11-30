@@ -30,4 +30,4 @@ Run the following command to switch the default compression algorithm (LZ4) to b
        }
    }
 
-The LZ4 algorithm is faster, while the best_compression algorithm provides higher compression and decompression ratios.
+LZ4 is faster in both compression and decompression, while best_compression achieves higher compression ratios but has a slower decompression speed.

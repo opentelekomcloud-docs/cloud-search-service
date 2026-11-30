@@ -5,7 +5,7 @@
 Can I Export Data Using OpenSearch Dashboards in CSS?
 =====================================================
 
-Only OpenSearch 2.19.0 clusters allow you to export charts and tables through OpenSearch Dashboards.
+Only OpenSearch 2.19.0 and 3.4.0 clusters allow you to export charts and tables through OpenSearch Dashboards.
 
 .. caution::
 
@@ -22,7 +22,7 @@ Only OpenSearch 2.19.0 clusters allow you to export charts and tables through Op
 
    #. Click **Reporting** in the upper right corner, and select a download format. Once the report is generated, select a save location on your local PC to download it.
 
-      Save the data before exporting it, or an error will be returned.
+      Save the dashboard before exporting it, or an error will be returned.
 
 
       .. figure:: /_static/images/en-us_image_0000002513250713.png
@@ -36,7 +36,7 @@ Only OpenSearch 2.19.0 clusters allow you to export charts and tables through Op
 
    #. Choose **OpenSearch Dashboards > Discover**. The **Discover** page is displayed.
 
-   #. Click **Save** in the upper right corner, then click **Reporting**. Select a download format, and once the report is generated, select a save location on your local PC to download it.
+   #. Click **Save** in the upper right corner to save search data, then click **Reporting**. Select a download format, and once the report is generated, select a save location on your local PC to download it.
 
 
       .. figure:: /_static/images/en-us_image_0000002513253505.png
