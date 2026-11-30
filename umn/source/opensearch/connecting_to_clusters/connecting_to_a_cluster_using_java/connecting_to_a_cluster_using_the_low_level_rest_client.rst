@@ -48,9 +48,9 @@ Select a reference example based on the Java client you use.
    .. code-block::
 
       <dependency>
-       <groupId>org.elasticsearch.client</groupId>
-       <artifactId>elasticsearch-rest-high-level-client</artifactId>
-       <version>7.10.2</version>
+          <groupId>org.elasticsearch.client</groupId>
+          <artifactId>elasticsearch-rest-high-level-client</artifactId>
+          <version>7.10.2</version>
       </dependency>
       <dependency>
           <groupId>org.elasticsearch</groupId>
@@ -243,7 +243,7 @@ Use the OpenSearch Low Level REST Client to connect to a security-mode OpenSearc
        };
 
        /**
-   * The CustomConnectionKeepAliveStrategy function is used to set the connection keepalive when there are a large number of short connections or when there are not many data requests.
+        * The CustomConnectionKeepAliveStrategy function is used to set the connection keepalive when there are a large number of short connections or when there are not many data requests.
         */
        public static class CustomConnectionKeepAliveStrategy extends DefaultConnectionKeepAliveStrategy {
            public static final CustomConnectionKeepAliveStrategy INSTANCE = new CustomConnectionKeepAliveStrategy();
@@ -356,7 +356,7 @@ Use the OpenSearch Low Level REST Client to connect to a security-mode OpenSearc
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | protocol                 | Connection protocol, which can be **http** or **https**.                                                   |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
-   | connectTimeout           | Socket connection timeout (in ms).                                                                         |
+   | connectTimeout           | Connection timeout (in ms).                                                                                |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | connectionRequestTimeout | Socket connection request timeout (in ms).                                                                 |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
@@ -547,7 +547,7 @@ Use the OpenSearch Low Level REST Client to connect to a security-mode OpenSearc
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | protocol                 | Connection protocol. Set this parameter to **https**.                                                      |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
-   | connectTimeout           | Socket connection timeout (in ms).                                                                         |
+   | connectTimeout           | Connection timeout (in ms).                                                                                |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | connectionRequestTimeout | Socket connection request timeout (in ms).                                                                 |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
@@ -714,7 +714,7 @@ Use the OpenSearch High Level REST Client to obtain the Low Level REST Client by
        };
 
        /**
-   * The CustomConnectionKeepAliveStrategy function is used to set the connection keepalive when there are a large number of short connections or when there are not many data requests.
+        * The CustomConnectionKeepAliveStrategy function is used to set the connection keepalive when there are a large number of short connections or when there are not many data requests.
         */
        public static class CustomConnectionKeepAliveStrategy extends DefaultConnectionKeepAliveStrategy {
            public static final CustomConnectionKeepAliveStrategy INSTANCE = new CustomConnectionKeepAliveStrategy();
@@ -828,7 +828,7 @@ Use the OpenSearch High Level REST Client to obtain the Low Level REST Client by
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | protocol                 | Connection protocol, which can be **http** or **https**.                                                   |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
-   | connectTimeout           | Socket connection timeout (in ms).                                                                         |
+   | connectTimeout           | Connection timeout (in ms).                                                                                |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | connectionRequestTimeout | Socket connection request timeout (in ms).                                                                 |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
@@ -1026,7 +1026,7 @@ Use the OpenSearch High Level REST Client to connect to a security-mode OpenSear
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | protocol                 | Connection protocol. Set this parameter to **https**.                                                      |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
-   | connectTimeout           | Socket connection timeout (in ms).                                                                         |
+   | connectTimeout           | Connection timeout (in ms).                                                                                |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | connectionRequestTimeout | Socket connection request timeout (in ms).                                                                 |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
@@ -1186,7 +1186,7 @@ Use the Elasticsearch 7.10.2 Low Level REST Client to connect to a security-mode
        };
 
        /**
-   * The CustomConnectionKeepAliveStrategy function is used to set the connection keepalive when there are a large number of short connections or when there are not many data requests.
+        * The CustomConnectionKeepAliveStrategy function is used to set the connection keepalive when there are a large number of short connections or when there are not many data requests.
         */
        public static class CustomConnectionKeepAliveStrategy extends DefaultConnectionKeepAliveStrategy {
            public static final CustomConnectionKeepAliveStrategy INSTANCE = new CustomConnectionKeepAliveStrategy();
@@ -1299,7 +1299,7 @@ Use the Elasticsearch 7.10.2 Low Level REST Client to connect to a security-mode
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | protocol                 | Connection protocol, which can be **http** or **https**.                                                   |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
-   | connectTimeout           | Socket connection timeout (in ms).                                                                         |
+   | connectTimeout           | Connection timeout (in ms).                                                                                |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | connectionRequestTimeout | Socket connection request timeout (in ms).                                                                 |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
@@ -1490,7 +1490,7 @@ Use the Elasticsearch 7.10.2 Low Level REST Client to connect to a security-mode
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | protocol                 | Connection protocol. Set this parameter to **https**.                                                      |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
-   | connectTimeout           | Socket connection timeout (in ms).                                                                         |
+   | connectTimeout           | Connection timeout (in ms).                                                                                |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | connectionRequestTimeout | Socket connection request timeout (in ms).                                                                 |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
@@ -1657,7 +1657,7 @@ Use the Elasticsearch 7.10.2 High Level REST Client to obtain the Low Level REST
        };
 
        /**
-   * The CustomConnectionKeepAliveStrategy function is used to set the connection keepalive when there are a large number of short connections or when there are not many data requests.
+        * The CustomConnectionKeepAliveStrategy function is used to set the connection keepalive when there are a large number of short connections or when there are not many data requests.
         */
        public static class CustomConnectionKeepAliveStrategy extends DefaultConnectionKeepAliveStrategy {
            public static final CustomConnectionKeepAliveStrategy INSTANCE = new CustomConnectionKeepAliveStrategy();
@@ -1771,7 +1771,7 @@ Use the Elasticsearch 7.10.2 High Level REST Client to obtain the Low Level REST
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | protocol                 | Connection protocol, which can be **http** or **https**.                                                   |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
-   | connectTimeout           | Socket connection timeout (in ms).                                                                         |
+   | connectTimeout           | Connection timeout (in ms).                                                                                |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | connectionRequestTimeout | Socket connection request timeout (in ms).                                                                 |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
@@ -1970,7 +1970,7 @@ Use the Elasticsearch 7.10.2 High Level REST Client to obtain the Low Level REST
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | protocol                 | Connection protocol. Set this parameter to **https**.                                                      |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
-   | connectTimeout           | Socket connection timeout (in ms).                                                                         |
+   | connectTimeout           | Connection timeout (in ms).                                                                                |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | connectionRequestTimeout | Socket connection request timeout (in ms).                                                                 |
    +--------------------------+------------------------------------------------------------------------------------------------------------+

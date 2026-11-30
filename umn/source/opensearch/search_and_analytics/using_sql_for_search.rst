@@ -32,7 +32,7 @@ SQL Query Guide
 
       .. code-block:: text
 
-         POST _opendistro/_sql
+         POST _plugins/_sql
          {
            "query": "SELECT * FROM my-index WHERE age > 20 LIMIT 10"
          }
@@ -43,7 +43,7 @@ SQL Query Guide
 
       .. code-block:: text
 
-         POST _opendistro/_sql?format=csv
+         POST _plugins/_sql?format=csv
          {
            "query": "SELECT name, age FROM my-index LIMIT 10"
          }
@@ -54,7 +54,7 @@ SQL Query Guide
 
       .. code-block:: text
 
-         POST _opendistro/_sql/_explain
+         POST _plugins/_sql/_explain
          {
            "query": "SELECT * FROM my-index WHERE age > 20"
          }
@@ -67,8 +67,8 @@ SQL Query Guide
 
    .. code-block::
 
-      curl -XPOST http://<cluster IP address>:9200/_opendistro/_sql \
-        -u <username>:<password> -k \
+      curl -XPOST http://<cluster IP address>:9200/_plugins/_sql \
+        -u <username>:<password> \
         -H 'Content-Type: application/json' \
         -d '{"query": "SELECT * FROM my-index LIMIT 10"}'
 

@@ -27,7 +27,7 @@ Solution
 
       curl -k -XPUT 'http://localhost:9200/*/_settings?preserve_existing=true' -d \
       '{
-        "index.max_result_window": "1000000"
+        "index.max_result_window": "10000000"
       }'
 
    **localhost** indicates the address of the Elasticsearch cluster.

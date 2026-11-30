@@ -10,7 +10,7 @@ As business expands, and data volumes and access requests grow exponentially, a 
 OpenSearch read/write splitting works by having leader and follower clusters collaborate together. The feature delivers the following benefits:
 
 -  Decoupled read and write loads: The leader cluster ensures data ingestion performance, while the follower clusters deliver scalable, high-concurrency query performance. There is no more resource contention, and peak loads are reduced.
--  Flexible scalability: The write and query clusters can be scaled horizontally and independently. Cross-region cluster deployment is supported.
+-  Flexible scalability: The write and query clusters can be scaled horizontally and independently.
 -  Data consistency guarantee: Data can be synchronized in real time, with low latency. Incremental synchronization is also supported.
 
 How the Feature Works
@@ -50,7 +50,7 @@ How read/write splitting between OpenSearch clusters works:
 Constraints
 -----------
 
--  Only OpenSearch 2.19.0 clusters support read/write splitting.
+-  Read/write splitting between leader and follower clusters is supported only in OpenSearch 2.19.0 and 3.4.0 (image version 3.4.0_26.6.0_xxx or later).
 -  The leader and follower clusters must use the same software version.
 
 Prerequisites
@@ -468,21 +468,6 @@ Configuring Index Synchronization
         }
       }
 
-#. Enable forced index synchronization.
-
-   By default, in a read/write splitting architecture, the system determines whether to synchronize metadata based on the number of documents in indexes in the leader cluster. If the leader cluster only updates existing documents and yet the number of documents remains unchanged, these updates will not be synchronized to the follower cluster.
-
-   To forcibly synchronize index metadata from the leader cluster to the follower cluster in each synchronization cycle (even if the number of documents remains the same), run the following command:
-
-   .. code-block:: text
-
-      PUT _cluster/settings
-      {
-        "persistent": {
-          "remote_sync.force_synchronize": true
-        }
-      }
-
 Managing Pattern-matching Index Synchronization
 -----------------------------------------------
 
@@ -579,56 +564,6 @@ The default index synchronization interval between the leader and follower clust
    |                                 |                 |                   | You may reduce this interval if the timeliness of data is prioritized, but doing so will increase the cluster's CPU load.                         |
    +---------------------------------+-----------------+-------------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
 
-Changing the Synchronization Speed
-----------------------------------
-
-You can change the data synchronization speed between the leader and follower clusters by configuring some cluster-level settings.
-
-The following is an example:
-
-.. code-block:: text
-
-   PUT _cluster/settings
-   {
-     "persistent": {
-       "remote_sync.chunk_size": "2MB",
-       "remote_sync.max_concurrent_file_chunks": 20,
-       "remote_sync.max_bytes_per_sec": "100MB"
-     }
-   }
-
-.. table:: **Table 6** Parameters for modifying the index synchronization speed
-
-   +----------------------------------------+-----------------+-----------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | Parameter                              | Type            | Default Value   | Description                                                                                                                                                                                  |
-   +========================================+=================+=================+==============================================================================================================================================================================================+
-   | remote_sync.chunk_size                 | String          | 1MB             | The size of a single chunk for index synchronization.                                                                                                                                        |
-   |                                        |                 |                 |                                                                                                                                                                                              |
-   |                                        |                 |                 | Value format: number + unit                                                                                                                                                                  |
-   |                                        |                 |                 |                                                                                                                                                                                              |
-   |                                        |                 |                 | -  Number: a natural number                                                                                                                                                                  |
-   |                                        |                 |                 | -  Unit: B, K, KB, M, MB, G, GB, T, TB, P, or PB (case-insensitive)                                                                                                                          |
-   |                                        |                 |                 |                                                                                                                                                                                              |
-   |                                        |                 |                 | Minimum value: 1 MB (a value lower than this impacts efficiency)                                                                                                                             |
-   +----------------------------------------+-----------------+-----------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | remote_sync.max_concurrent_file_chunks | Integer         | 10              | Maximum number of document chunks synchronized concurrently on a single node.                                                                                                                |
-   |                                        |                 |                 |                                                                                                                                                                                              |
-   |                                        |                 |                 | Value range: 1 to 100.                                                                                                                                                                       |
-   |                                        |                 |                 |                                                                                                                                                                                              |
-   |                                        |                 |                 | Set this parameter based on the node bandwidth and CPU resources available.                                                                                                                  |
-   +----------------------------------------+-----------------+-----------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | remote_sync.max_bytes_per_sec          | String          | 40MB            | Maximum size of data transmitted per second on a single node during synchronization. You can set this parameter to prevent data synchronization tasks from exhausting the network bandwidth. |
-   |                                        |                 |                 |                                                                                                                                                                                              |
-   |                                        |                 |                 | Value format: number + unit                                                                                                                                                                  |
-   |                                        |                 |                 |                                                                                                                                                                                              |
-   |                                        |                 |                 | -  Number: a natural number                                                                                                                                                                  |
-   |                                        |                 |                 | -  Unit: B, K, KB, M, MB, G, GB, T, TB, P, or PB (case-insensitive)                                                                                                                          |
-   |                                        |                 |                 |                                                                                                                                                                                              |
-   |                                        |                 |                 | The value **0** indicates no limit.                                                                                                                                                          |
-   |                                        |                 |                 |                                                                                                                                                                                              |
-   |                                        |                 |                 | When your cluster's query traffic is low, you can increase the value, but doing so may increase the network load.                                                                            |
-   +----------------------------------------+-----------------+-----------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-
 .. _en-us_topic_0000002386790381__section121247710347:
 
 Stopping Index Synchronization
@@ -648,6 +583,68 @@ After this command is executed:
 .. caution::
 
    Index synchronization cannot be stopped when a snapshot is being created for the index. To stop synchronization, you must wait until snapshot creation is complete.
+
+Advanced Settings
+-----------------
+
+In addition to basic synchronization settings, read/write splitting allows you to adjust synchronization behavior through advanced cluster-level settings, including forced synchronization, index deletion synchronization, and synchronization rate control.
+
+Run the following command in the follower cluster to configure advanced settings:
+
+.. code-block:: text
+
+   PUT _cluster/settings
+   {
+     "persistent": {
+       "remote_sync.force_synchronize": true,
+       "remote_sync.auto_delete_index": true,
+       "remote_sync.chunk_size": "2MB",
+       "remote_sync.max_concurrent_file_chunks": 20,
+       "remote_sync.max_bytes_per_sec": "100MB"
+     }
+   }
+
+.. table:: **Table 6** Advanced settings
+
+   +----------------------------------------+-----------------+-----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Parameter                              | Type            | Default Value   | Description                                                                                                                                                                                                     |
+   +========================================+=================+=================+=================================================================================================================================================================================================================+
+   | remote_sync.force_synchronize          | Boolean         | false           | Whether to force index synchronization.                                                                                                                                                                         |
+   |                                        |                 |                 |                                                                                                                                                                                                                 |
+   |                                        |                 |                 | -  **true**: Forces synchronization. In each synchronization cycle, the index metadata of the leader cluster is forcibly synchronized to the follower cluster, even if the number of documents has not changed. |
+   |                                        |                 |                 | -  **false**: Does not force synchronization. Index metadata is synchronized only when the number of documents in the leader cluster changes.                                                                   |
+   +----------------------------------------+-----------------+-----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | remote_sync.auto_delete_index          | Boolean         | false           | Whether to synchronize index deletion to the follower cluster.                                                                                                                                                  |
+   |                                        |                 |                 |                                                                                                                                                                                                                 |
+   |                                        |                 |                 | -  **true**: When an index is deleted from the leader cluster, the corresponding index is automatically deleted in the follower cluster.                                                                        |
+   |                                        |                 |                 | -  **false**: When an index is deleted from the leader cluster, the corresponding index is retained in the follower cluster.                                                                                    |
+   +----------------------------------------+-----------------+-----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | remote_sync.chunk_size                 | String          | 1MB             | The size of a single chunk for index synchronization.                                                                                                                                                           |
+   |                                        |                 |                 |                                                                                                                                                                                                                 |
+   |                                        |                 |                 | Value format: number + unit                                                                                                                                                                                     |
+   |                                        |                 |                 |                                                                                                                                                                                                                 |
+   |                                        |                 |                 | -  Number: a natural number                                                                                                                                                                                     |
+   |                                        |                 |                 | -  Unit: B, K, KB, M, MB, G, GB, T, TB, P, or PB (case-insensitive)                                                                                                                                             |
+   |                                        |                 |                 |                                                                                                                                                                                                                 |
+   |                                        |                 |                 | We recommend setting this value to at least 1 MB. Setting a value smaller than 1 MB may degrade system performance.                                                                                             |
+   +----------------------------------------+-----------------+-----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | remote_sync.max_concurrent_file_chunks | Integer         | 10              | Maximum number of document chunks synchronized concurrently on a single node.                                                                                                                                   |
+   |                                        |                 |                 |                                                                                                                                                                                                                 |
+   |                                        |                 |                 | Value range: 1 to 100.                                                                                                                                                                                          |
+   |                                        |                 |                 |                                                                                                                                                                                                                 |
+   |                                        |                 |                 | Set this parameter based on the node bandwidth and CPU resources available.                                                                                                                                     |
+   +----------------------------------------+-----------------+-----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | remote_sync.max_bytes_per_sec          | String          | 40MB            | Maximum size of data transmitted per second on a single node during synchronization. You can set this parameter to prevent data synchronization tasks from exhausting the network bandwidth.                    |
+   |                                        |                 |                 |                                                                                                                                                                                                                 |
+   |                                        |                 |                 | Value format: number + unit                                                                                                                                                                                     |
+   |                                        |                 |                 |                                                                                                                                                                                                                 |
+   |                                        |                 |                 | -  Number: a natural number                                                                                                                                                                                     |
+   |                                        |                 |                 | -  Unit: B, K, KB, M, MB, G, GB, T, TB, P, or PB (case-insensitive)                                                                                                                                             |
+   |                                        |                 |                 |                                                                                                                                                                                                                 |
+   |                                        |                 |                 | The value **0** indicates no limit.                                                                                                                                                                             |
+   |                                        |                 |                 |                                                                                                                                                                                                                 |
+   |                                        |                 |                 | When your cluster's query traffic is low, you can increase the value, but doing so may increase the network load.                                                                                               |
+   +----------------------------------------+-----------------+-----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 .. _en-us_topic_0000002386790381__section62831838161012:
 

@@ -41,4 +41,4 @@ To prevent all the shards of an index from being allocated to a single node, use
 
    That is, allow no more than two shards of an index to be allocated on each node. Determine the maximum number of shards allocated to each node based on the number of data nodes in your cluster and the number of index shards (both primary and secondary).
 
-2. If too many shards are distributed on only a few nodes, you can move some of the shards to other nodes to balance the distribution. Run the **move** command of **POST \_cluster/reroute**. The rebalance module will automatically exchange the shard with a shard on the destination node. Determine the values of **balance.index** and **balance.shard** as needed.
+2. If a node contains relatively few existing shards, newly created index shards may be preferentially allocated to that node. In this case, you can use the **move** command in **POST \_cluster/reroute** to relocate shards to other nodes. The rebalance module then automatically relocates other shards as needed to achieve a more balanced shard distribution in the cluster. Adjust the values of **balance.index** and **balance.shard** as appropriate for your workload.

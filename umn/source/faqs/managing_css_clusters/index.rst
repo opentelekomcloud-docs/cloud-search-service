@@ -11,7 +11,7 @@ Managing CSS Clusters
 -  :ref:`How Do I Convert the Format of a CER Security Certificate in CSS? <css_02_0128>`
 -  :ref:`Can I Change the Security Group of a CSS Cluster? <css_02_0123>`
 -  :ref:`Can I Expand the Subnet for an Elasticsearch or OpenSearch Cluster? <css_02_0081>`
--  :ref:`How Do I Set search.max_buckets for an Elasticsearch Cluster of CSS? <css_02_0102>`
+-  :ref:`How Do I Set search.max_buckets for a CSS Cluster? <css_02_0102>`
 -  :ref:`How Do I Modify the TLS Algorithm for a CSS Cluster? <css_02_0101>`
 -  :ref:`How Do I Enable Audit Logs for a CSS Cluster? <css_02_0150>`
 -  :ref:`Can I Stop a CSS Cluster? <css_02_0121>`
@@ -28,7 +28,7 @@ Managing CSS Clusters
    how_do_i_convert_the_format_of_a_cer_security_certificate_in_css
    can_i_change_the_security_group_of_a_css_cluster
    can_i_expand_the_subnet_for_an_elasticsearch_or_opensearch_cluster
-   how_do_i_set_search.max_buckets_for_an_elasticsearch_cluster_of_css
+   how_do_i_set_search.max_buckets_for_a_css_cluster
    how_do_i_modify_the_tls_algorithm_for_a_css_cluster
    how_do_i_enable_audit_logs_for_a_css_cluster
    can_i_stop_a_css_cluster

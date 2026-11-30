@@ -41,7 +41,54 @@ Before You Start
 -  Check the target cluster's health status. Check the **Task Status** column to ensure there are no ongoing tasks.
 -  Pause high-concurrency data ingestion tasks to prevent write failures caused by primary shard changes during the restart.
 -  Avoid restarting a cluster during peak hours, as doing so may impact data integrity and service availability.
--  Before performing a **rolling restart**, check that mission-critical indexes have at least one replica shard. Without any replica, an index will be temporarily unavailable when the node that hosts its primary shard restarts.
+-  Before performing a **rolling restart**, check that indexes have at least one replica configured.
+
+.. _en-us_topic_0000001992165653__section7359139132211:
+
+Restart Considerations for Different Node Types
+-----------------------------------------------
+
+Before restarting nodes by node type or node name, review the following considerations based on the role of the target nodes.
+
+.. table:: **Table 2** Restart considerations
+
+   +-----------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Node Type                         | Restart Considerations                                                                                                                                                                                                                                                                                                                                 |
+   +===================================+========================================================================================================================================================================================================================================================================================================================================================+
+   | Data nodes and cold data nodes    | -  In production environments, you are advised to perform rolling restart in the following sequence: **Pause shard allocation > Restart one node > Wait for shard recovery to complete > Restart the next node**. For details, see :ref:`Related Operation: Managing Shard Allocation Policies <en-us_topic_0000001992165653__section15430322172215>`. |
+   |                                   |                                                                                                                                                                                                                                                                                                                                                        |
+   |                                   | -  For clusters with a large number of shards, you are advised to increase the delayed shard allocation timeout to prevent a node's temporary unavailability from triggering unnecessary shard reallocation and placing excessive load on the cluster. The default timeout is 1 minute and can be adjusted as needed:                                  |
+   |                                   |                                                                                                                                                                                                                                                                                                                                                        |
+   |                                   |    .. code:: text                                                                                                                                                                                                                                                                                                                                      |
+   |                                   |                                                                                                                                                                                                                                                                                                                                                        |
+   |                                   |       PUT _all/_settings                                                                                                                                                                                                                                                                                                                               |
+   |                                   |       {                                                                                                                                                                                                                                                                                                                                                |
+   |                                   |         "settings": {                                                                                                                                                                                                                                                                                                                                  |
+   |                                   |           "index.unassigned.node_left.delayed_timeout": "5m"                                                                                                                                                                                                                                                                                           |
+   |                                   |         }                                                                                                                                                                                                                                                                                                                                              |
+   |                                   |       }                                                                                                                                                                                                                                                                                                                                                |
+   +-----------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Master nodes                      | -  For production clusters, do not restart all master nodes at once. Master nodes manage cluster metadata. Restarting all master nodes at once triggers metadata reallocation and prolongs cluster recovery.                                                                                                                                           |
+   |                                   |                                                                                                                                                                                                                                                                                                                                                        |
+   |                                   | -  You are advised to restart master nodes one at a time by node name, with the current master node restarted last.                                                                                                                                                                                                                                    |
+   |                                   |                                                                                                                                                                                                                                                                                                                                                        |
+   |                                   |    Run the following command to identify the current master node (the node with **\*** in the **master** column is the current master node):                                                                                                                                                                                                           |
+   |                                   |                                                                                                                                                                                                                                                                                                                                                        |
+   |                                   |    .. code:: text                                                                                                                                                                                                                                                                                                                                      |
+   |                                   |                                                                                                                                                                                                                                                                                                                                                        |
+   |                                   |       GET /_cat/nodes?v                                                                                                                                                                                                                                                                                                                                |
+   |                                   |                                                                                                                                                                                                                                                                                                                                                        |
+   |                                   |    Example response:                                                                                                                                                                                                                                                                                                                                   |
+   |                                   |                                                                                                                                                                                                                                                                                                                                                        |
+   |                                   |    .. code-block::                                                                                                                                                                                                                                                                                                                                     |
+   |                                   |                                                                                                                                                                                                                                                                                                                                                        |
+   |                                   |       ip             heap.percent ram.percent cpu load_1m  node.role master name                                                                                                                                                                                                                                                                       |
+   |                                   |       192.168.67.132           54          96   5    0.79  dimr      *      css-ess-esn-3-1                                                                                                                                                                                                                                                            |
+   |                                   |       192.168.100.80           22          94   4    0.58  dimr      -      css-ess-esn-1-1                                                                                                                                                                                                                                                            |
+   +-----------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Client nodes                      | -  Client nodes are responsible only for request forwarding and preprocessing. Restarting a client node does not trigger shard reallocation, but requests routed to that node will fail. Before restart a client node, check whether any applications connect directly to the node's IP address.                                                       |
+   |                                   | -  Client nodes can be restarted in batches and recover quickly. You can also switch the application access IP addresses in advance to avoid request failures.                                                                                                                                                                                         |
+   +-----------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 Quick Restart
 -------------
@@ -51,20 +98,20 @@ Quick Restart
 #. In the cluster list, find the target cluster, and choose **More > Restart** in the **Operation** column.
 #. On the **Restart Cluster** page, set parameters.
 
-   .. table:: **Table 2** Configuring a quick restart
+   .. table:: **Table 3** Configuring a quick restart
 
-      +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
-      | Parameter                         | Description                                                                                                                                           |
-      +===================================+=======================================================================================================================================================+
-      | Restart Mode                      | Select **Quick Restart**.                                                                                                                             |
-      +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
-      | Select By                         | Select **Node type** or **Node name**.                                                                                                                |
-      |                                   |                                                                                                                                                       |
-      |                                   | -  **Node type**: Select one or more node types for restart. For example, you can use this option to restart all client nodes to release connections. |
-      |                                   | -  **Node name**: Restart only one node at a time. Use this option to restart individual nodes, for example, to restore faulty nodes.                 |
-      +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
-      | Value                             | Select one or more node types or a node name, depending on the setting of **Select By**.                                                              |
-      +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
+      +-----------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+      | Parameter                         | Description                                                                                                                                                                                                                    |
+      +===================================+================================================================================================================================================================================================================================+
+      | Restart Mode                      | Select **Quick Restart**.                                                                                                                                                                                                      |
+      +-----------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+      | Select By                         | Select **Node type** or **Node name**.                                                                                                                                                                                         |
+      |                                   |                                                                                                                                                                                                                                |
+      |                                   | -  **Node type**: Select one or more node types for restart. For example, you can use this option to restart all client nodes to release connections.                                                                          |
+      |                                   | -  **Node name**: Restart only one node at a time. Use this option to restart individual nodes, for example, to restore faulty nodes.                                                                                          |
+      +-----------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+      | Value                             | Select one or more node types or a node name, depending on the setting of **Select By**. See :ref:`Restart Considerations for Different Node Types <en-us_topic_0000001992165653__section7359139132211>` for more information. |
+      +-----------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 #. Manually type in **YES**, and click **OK** to start the restart task.
 
@@ -82,25 +129,58 @@ Rolling Restart
 #. In the cluster list, find the target cluster, and choose **More > Restart** in the **Operation** column.
 #. On the **Restart Cluster** page, set parameters.
 
-   .. table:: **Table 3** Configuring a rolling restart
+   .. table:: **Table 4** Configuring a rolling restart
 
-      +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------+
-      | Parameter                         | Description                                                                                                                                     |
-      +===================================+=================================================================================================================================================+
-      | Restart Mode                      | Select **Rolling Restart**.                                                                                                                     |
-      |                                   |                                                                                                                                                 |
-      |                                   | This option is unavailable when the cluster has fewer than three nodes.                                                                         |
-      +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------+
-      | Select By                         | The default value is **Node type**.                                                                                                             |
-      +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------+
-      | Value                             | Select node types for the restart.                                                                                                              |
-      |                                   |                                                                                                                                                 |
-      |                                   | -  **Select all**: Select all node types.                                                                                                       |
-      |                                   | -  Select specific node types: For instance, to restart cold data nodes, select **Cold Data Nodes** only. The system will skip all other nodes. |
-      +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------+
+      +-----------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+      | Parameter                         | Description                                                                                                                                                              |
+      +===================================+==========================================================================================================================================================================+
+      | Restart Mode                      | Select **Rolling Restart**.                                                                                                                                              |
+      |                                   |                                                                                                                                                                          |
+      |                                   | This option is unavailable when the cluster has fewer than three nodes.                                                                                                  |
+      +-----------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+      | Select By                         | The default value is **Node type**.                                                                                                                                      |
+      +-----------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+      | Value                             | Select node types for the restart. See :ref:`Restart Considerations for Different Node Types <en-us_topic_0000001992165653__section7359139132211>` for more information. |
+      |                                   |                                                                                                                                                                          |
+      |                                   | -  **Select all**: Select all node types.                                                                                                                                |
+      |                                   | -  Select specific node types: For instance, to restart cold data nodes, select **Cold Data Nodes** only. The system will skip all other nodes.                          |
+      +-----------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 #. Manually type in **YES**, and click **OK** to start the restart task.
 #. When the cluster status changes from **Processing** to **Available**, the cluster has restarted successfully.
+
+.. _en-us_topic_0000001992165653__section15430322172215:
+
+Related Operation: Managing Shard Allocation Policies
+-----------------------------------------------------
+
+.. note::
+
+   During a rolling restart, the system automatically handles shard allocation, so normally you do not need to manually change this setting. This operation is primarily intended for scenarios where nodes are manually restarted in batches by node type or node name during a quick restart.
+
+Node restart can trigger shard reallocation, especially when nodes are manually restarted in batches by node type or node name during a quick restart. You are advised to disable automatic shard allocation before restarting the nodes and manually restore the automatic shard allocation policy after the restart is complete. This prevents a large number of shards from being reallocated when nodes go offline, which could otherwise cause the cluster to remain unavailable for an extended period.
+
+#. Disable automatic shard reallocation.
+
+   .. code-block:: text
+
+      PUT /_cluster/settings
+      {
+        "persistent": {
+          "cluster.routing.allocation.enable": "none"
+        }
+      }
+
+#. After all target nodes have been restarted, restore the automatic shard allocation policy.
+
+   .. code-block:: text
+
+      PUT /_cluster/settings
+      {
+        "persistent": {
+          "cluster.routing.allocation.enable": "all"
+        }
+      }
 
 FAQ
 ---

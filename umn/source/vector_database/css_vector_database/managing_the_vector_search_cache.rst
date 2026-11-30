@@ -14,7 +14,7 @@ The CSS vector database divides cluster physical memory into JVM heap memory and
 
 -  Upon first hits, vector segments are loaded from the disk into off-heap memory. In this case, queries may experience high latency.
 -  Once the data is resident in off-heap memory, all subsequent queries are served directly from the cache, enabling millisecond-level response times.
--  When the memory is full or when the idle timeout period expires, inactive segments are evicted from off-heap memory, ensuring stable query performance under heavy loads.
+-  When off-heap memory is full or the predefined timeout period expires, inactive segments are evicted from off-heap memory to help maintain stable query performance under heavy loads.
 
 Monitoring Cache Status
 -----------------------

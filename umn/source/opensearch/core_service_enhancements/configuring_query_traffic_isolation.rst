@@ -30,7 +30,7 @@ This way, CSS keeps query traffic away from problematic cluster nodes, ensuring 
 Constraints
 -----------
 
--  Query traffic isolation is supported only when the OpenSearch cluster version is 2.19.0 and the image version is 2.19.0_25.9.0_xxx or later.
+-  Query traffic isolation is supported only in OpenSearch 2.19.0 (image version 2.19.0_25.9.0_xxx or later) and 3.4.0 (image version 3.4.0_26.6.0_xxx or later).
 -  By default, indexes prefixed with **.kibana** and **.opendistro** are exempted from query traffic isolation settings.
 
 Logging In to OpenSearch Dashboards

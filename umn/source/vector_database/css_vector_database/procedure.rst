@@ -25,7 +25,7 @@ The CSS vector database delivers the following key advantages:
 
 -  High performance: The built-in CSS vector search engine can search through tens to hundreds of millions of vectors in milliseconds. The CSS vector database supports all major indexing algorithms, including brute-force search, graph-based algorithms (such as HNSW), and Inverted File Product Quantization (IVF-PQ). This allows you to flexibly select algorithms based on precision and latency requirements.
 -  High reliability: Based on the native distributed architecture of Elasticsearch/OpenSearch, CSS delivers enterprise-grade reliability guarantees, including multi-replica, snapshots, and permission control, ensuring zero data loss.
--  Extensive ecosystem compatibility: The CSS vector database is fully compatible with native Elasticsearch/OpenSearch query language, so there is zero learning curve for developers. It supports mainstream client languages such as Python, Java, and Go, and can seamlessly integrate components such as Logstash, Kibana and Dashboards.
+-  Extensive ecosystem compatibility: The CSS vector database is fully compatible with native Elasticsearch/OpenSearch query language, so there is zero learning curve for developers. It supports mainstream client languages such as Python, Java, and Go, and can seamlessly integrate components such as Kibana, Logstash, and Dashboards.
 -  Security: The CSS vector database provides comprehensive security features, including network isolation, access control, and data encryption.
 
 How It Works
@@ -42,12 +42,13 @@ Supported Cluster Versions
 
 .. table:: **Table 1** Clusters that support CSS Vector Database
 
-   ============= ===============
-   Cluster Type  Cluster Version
-   ============= ===============
-   Elasticsearch 7.6.2, 7.10.2
-   OpenSearch    1.3.6, 2.19.0
-   ============= ===============
+   +---------------+--------------------------------------------------------------------+
+   | Cluster Type  | Cluster Version                                                    |
+   +===============+====================================================================+
+   | Elasticsearch | 7.6.2, 7.10.2                                                      |
+   +---------------+--------------------------------------------------------------------+
+   | OpenSearch    | 1.3.6, 2.19.0, and 3.4.0 (image version 3.4.0_26.6.0_xxx or later) |
+   +---------------+--------------------------------------------------------------------+
 
 
 Procedure
@@ -68,7 +69,7 @@ Procedure
    +-------------------+-------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------+
    |                   | Creating indexes        | Create vector indexes in your cluster and define mappings that contain vector fields, including vector dimensions, indexing algorithm, and similarity measurement methods.                                    | :ref:`Creating a Vector Index <css_01_0121>`                |
    +-------------------+-------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------+
-   |                   | Data writing            | Write vectors (typically along with the original data or metadata) into indexes.                                                                                                                              | :ref:`Importing Vector Data <css_01_0296>`                  |
+   |                   | Data writing            | Write vectors (along with the original data or metadata) into indexes.                                                                                                                                        | :ref:`Importing Vector Data <css_01_0296>`                  |
    +-------------------+-------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------+
    |                   | Vector search           | Use the standard Elasticsearch query DSL to provide the query vector and specify the number (k) of nearest neighbors you expect to return as well as the similarity score.                                    | :ref:`Performing Vector Search <css_01_0123>`               |
    +-------------------+-------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------+

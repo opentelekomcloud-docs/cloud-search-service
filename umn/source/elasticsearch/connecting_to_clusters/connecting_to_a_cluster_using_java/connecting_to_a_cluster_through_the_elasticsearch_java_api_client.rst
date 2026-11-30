@@ -31,16 +31,16 @@ Import Java API Client dependencies on the server that runs the Java code using 
    .. code-block::
 
       <dependencies>
-       <dependency>
-        <groupId>co.elastic.clients</groupId>
-        <artifactId>elasticsearch-java</artifactId>
-        <version>8.19.0</version>
-       </dependency>
-       <dependency>
-        <groupId>com.fasterxml.jackson.core</groupId>
-        <artifactId>jackson-databind</artifactId>
-        <version>2.17.0</version>
-       </dependency>
+          <dependency>
+              <groupId>co.elastic.clients</groupId>
+              <artifactId>elasticsearch-java</artifactId>
+              <version>8.19.0</version>
+          </dependency>
+          <dependency>
+              <groupId>com.fasterxml.jackson.core</groupId>
+              <artifactId>jackson-databind</artifactId>
+              <version>2.17.0</version>
+          </dependency>
       </dependencies>
 
 -  Gradle:
@@ -482,7 +482,7 @@ Use the Elasticsearch Java API Client to connect to a security-mode Elasticsearc
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | protocol                 | Connection protocol, which can be **http** or **https**.                                                   |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
-   | connectTimeout           | Socket connection timeout (in ms).                                                                         |
+   | connectTimeout           | Connection timeout (in ms).                                                                                |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | connectionRequestTimeout | Socket connection request timeout (in ms).                                                                 |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
@@ -708,7 +708,7 @@ Use the Elasticsearch Java API Client to connect to a security-mode Elasticsearc
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | protocol                 | Connection protocol. Set this parameter to **https**.                                                      |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
-   | connectTimeout           | Socket connection timeout (in ms).                                                                         |
+   | connectTimeout           | Connection timeout (in ms).                                                                                |
    +--------------------------+------------------------------------------------------------------------------------------------------------+
    | connectionRequestTimeout | Socket connection request timeout (in ms).                                                                 |
    +--------------------------+------------------------------------------------------------------------------------------------------------+

@@ -58,7 +58,7 @@ For more information, see :ref:`Features <css_04_0003>`.
 Architecture
 ------------
 
-:ref:`Figure 1 <en-us_topic_0000001981470313__fig1689810315118>` shows the CSS product architecture. CSS integrates three search engines: Elasticsearch, OpenSearch, and vector databases. With an enhanced kernel and enhanced management capabilities, it delivers an enterprise search service featuring high performance, high availability, and high cost-effectiveness.
+:ref:`Figure 1 <en-us_topic_0000001981470313__fig1689810315118>` shows the CSS product architecture. CSS integrates both Elasticsearch and OpenSearch and extends them with vector database capabilities. Through proprietary enhancements to both the search engine and its management layer, it delivers a cloud search service with high performance, high availability, and outstanding cost-effectiveness.
 
 .. _en-us_topic_0000001981470313__fig1689810315118:
 

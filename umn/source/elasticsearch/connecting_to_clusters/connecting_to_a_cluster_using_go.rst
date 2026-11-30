@@ -62,7 +62,7 @@ The sample code is as follows:
                "http://HOST:9200/",
            },
            Username: "USERNAME",
-           Password: "PASSWORD",
+           Password: "XXXXXXXX",
        }
 
        es, _ := elasticsearch.NewClient(cfg)
@@ -208,7 +208,7 @@ The sample code is as follows:
 Running Code
 ------------
 
-Write the code above to the **EsTest.gc** file based on the cluster type and save the file to an independent directory. Run the following command in that directory to run the code:
+Write the code above to the **EsTest.go** file based on the cluster type and save the file to an independent directory. Run the following command in that directory to run the code:
 
 .. code-block::
 

@@ -5,7 +5,11 @@
 How Do I Obtain the Security Certificate of a CSS Security-Mode Cluster?
 ========================================================================
 
-The security certificate (**CloudSearchService.cer**) can be downloaded only for security-mode clusters that have enabled HTTPS access. The security certificate cannot be used in the public network environment.
+The security certificate (**CloudSearchService.cer**) can be downloaded only for security-mode clusters that have enabled HTTPS access.
+
+.. note::
+
+   When using certificate-based authentication in a public network environment, disable hostname verification. Otherwise, certificate verification will fail.
 
 -  Obtain the security certificate of an Elasticsearch cluster.
 

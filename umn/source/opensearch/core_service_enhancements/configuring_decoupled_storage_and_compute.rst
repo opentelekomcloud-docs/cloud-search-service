@@ -84,15 +84,15 @@ Freezing an index means to move cold data from solid state drives (SSDs) to OBS,
 
    .. table:: **Table 1** Parameter description
 
-      +-----------------+-----------------+-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
-      | Parameter       | Type            | Default Value   | Description                                                                                                                                       |
-      +=================+=================+=================+===================================================================================================================================================+
-      | index_name      | String          | N/A             | Specifies one or more indexes.                                                                                                                    |
-      |                 |                 |                 |                                                                                                                                                   |
-      |                 |                 |                 | -  Single index: Enter the index name, for example, **my_index**.                                                                                 |
-      |                 |                 |                 | -  Multiple indexes: Enter multiple index names and use a comma (,) to separate them, for example, **my_index1,my_index2**.                       |
-      |                 |                 |                 | -  Wildcard: Use the wildcard (*) to match multiple indexes. For example, **myindex\*** indicates all indexes whose name starts with **myindex**. |
-      +-----------------+-----------------+-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
+      +-----------------+-----------------+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------+
+      | Parameter       | Type            | Default Value   | Description                                                                                                                                     |
+      +=================+=================+=================+=================================================================================================================================================+
+      | index_name      | String          | N/A             | Specifies one or more indexes.                                                                                                                  |
+      |                 |                 |                 |                                                                                                                                                 |
+      |                 |                 |                 | -  Single index: Enter the index name, for example, **my_index**.                                                                               |
+      |                 |                 |                 | -  Multiple indexes: Enter multiple index names and use a comma (,) to separate them, for example, **my_index1,my_index2**.                     |
+      |                 |                 |                 | -  Wildcard: Use the wildcard (*) to match multiple indexes. For example, **myindex\*** matches all indexes whose name starts with **myindex**. |
+      +-----------------+-----------------+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------+
 
    Example response:
 
@@ -212,9 +212,9 @@ Freezing an index means to move cold data from solid state drives (SSDs) to OBS,
       +-------------------------+----------------------------------------------------------------------------------------------------------------------+
       | size.percent            | Freezing progress in terms of bytes that have been frozen vs total bytes to freeze.                                  |
       +-------------------------+----------------------------------------------------------------------------------------------------------------------+
-      | file.total_bytes        | Total number of documents to be frozen.                                                                              |
+      | file.total_bytes        | Total bytes to be frozen.                                                                                            |
       +-------------------------+----------------------------------------------------------------------------------------------------------------------+
-      | file.finished_bytes     | Number of documents that have been frozen.                                                                           |
+      | file.finished_bytes     | Number of bytes that have been frozen.                                                                               |
       +-------------------------+----------------------------------------------------------------------------------------------------------------------+
       | file.percent            | Freezing progress in terms of the number of documents that have been frozen vs. total number of documents to freeze. |
       +-------------------------+----------------------------------------------------------------------------------------------------------------------+
@@ -385,7 +385,7 @@ After an index is frozen, its data is dumped to OBS. To reduce direct data retri
 
       POST _frozen_stats/reset
 
-   This command is used to debug performance issues. If you reset the cache status and then run the cache query command, you can check the accurate cache command status. It is not advisable to use this command during runtime.
+   This command is used to troubleshoot performance issues. For example, if you reset the cache status before executing a query, you can see the cache hit results clearly. It is not advisable to use this command during runtime.
 
    Example response:
 

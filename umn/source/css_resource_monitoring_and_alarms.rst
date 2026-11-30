@@ -7,6 +7,8 @@ CSS Resource Monitoring and Alarms
 
 For enterprises using CSS for data search and analytics, service continuity and system stability are critical. Sudden surges in data volumes or query requests can lead to performance bottlenecks and availability risks, including high CPU usage, disk exhaustion, and JVM heap memory exhaustion. To enable you to intuitively monitor cluster health, identify performance trends, and receive notifications even before issues occur, CSS integrates Cloud Eye to provide monitoring dashboards (**Monitoring**) as well as metrics and alarms on the **Dashboard** page. With intuitive visualizations and proactive alerting, you can track resource usage and cluster performance in real time, ensuring greater operational resilience.
 
+.. _en-us_topic_0000002005581684__section7641843193810:
+
 Method 1: Monitoring Trends on the **Monitoring** Page (Monitoring Dashboards)
 ------------------------------------------------------------------------------
 

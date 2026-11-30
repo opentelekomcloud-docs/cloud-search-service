@@ -18,7 +18,6 @@ Elasticsearch
 -  :ref:`Monitoring <css_01_0016>`
 -  :ref:`Managing Logs <css_01_0150>`
 -  :ref:`Managing Alarms <css_01_0152>`
--  :ref:`Intelligent Diagnostics <css_01_0262>`
 -  :ref:`Managing Cluster Changes <css_01_0012>`
 -  :ref:`Backup and Restoration <css_01_0033>`
 -  :ref:`Managing Clusters <css_01_0009>`
@@ -40,7 +39,6 @@ Elasticsearch
    monitoring/index
    managing_logs/index
    managing_alarms/index
-   intelligent_diagnostics
    managing_cluster_changes/index
    backup_and_restoration/index
    managing_clusters/index

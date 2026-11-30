@@ -40,7 +40,7 @@ When an aggregation query is performed, data is queried by clustering key (**reg
 Constraints
 -----------
 
-Only OpenSearch 2.19.0 clusters support this feature.
+Enhanced aggregation is supported only in OpenSearch 2.19.0 and 3.4.0 (image version 3.4.0_26.6.0_xxx or later).
 
 Logging In to OpenSearch Dashboards
 -----------------------------------

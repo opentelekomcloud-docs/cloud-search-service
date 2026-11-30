@@ -26,7 +26,7 @@ The index recycle bin prevents permanent data loss caused by accidental index de
 Constraints
 -----------
 
--  Only OpenSearch 2.19.0 supports the index recycle bin.
+-  The index recycle bin is supported only in OpenSearch 2.19.0 and 3.4.0 (image version 3.4.0_26.6.0_xxx or later).
 
 -  Indexes in the recycle bin remain part of the cluster metadata. This is why you cannot create indexes with the same name as those in the recycle bin.
 
@@ -120,37 +120,37 @@ Run the following command to view indexes in the index recycle bin to confirm in
 
 .. table:: **Table 3** Request parameters
 
-   +-----------------+-----------------+-------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | Parameter       | Type            | Default Value                 | Description                                                                                                                                          |
-   +=================+=================+===============================+======================================================================================================================================================+
-   | v               | Boolean         | false                         | Whether the returned table will have a header.                                                                                                       |
-   |                 |                 |                               |                                                                                                                                                      |
-   |                 |                 |                               | The value can be:                                                                                                                                    |
-   |                 |                 |                               |                                                                                                                                                      |
-   |                 |                 |                               | -  **true**: display the table header.                                                                                                               |
-   |                 |                 |                               | -  **false**: not to display the table header.                                                                                                       |
-   +-----------------+-----------------+-------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | s               | String          | N/A                           | Index sorting field.                                                                                                                                 |
-   |                 |                 |                               |                                                                                                                                                      |
-   |                 |                 |                               | The value can be:                                                                                                                                    |
-   |                 |                 |                               |                                                                                                                                                      |
-   |                 |                 |                               | -  **index**: Sorts indexes by index name.                                                                                                           |
-   |                 |                 |                               | -  **uuid**: Sorts indexes by index UUID.                                                                                                            |
-   |                 |                 |                               | -  **pri**: Sorts indexes by their number of primary shards.                                                                                         |
-   |                 |                 |                               | -  **rep**: Sorts indexes by their number of replica shards.                                                                                         |
-   |                 |                 |                               | -  **trash.ts**: Sorts indexes by the timestamp of when they were moved to the recycle bin.                                                          |
-   |                 |                 |                               | -  **delete.time**: Sorts indexes by their remaining retention period in the recycle bin.                                                            |
-   +-----------------+-----------------+-------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | format          | String          | None specified (table format) | The format of the returned result.                                                                                                                   |
-   |                 |                 |                               |                                                                                                                                                      |
-   |                 |                 |                               | Value range: json (text), yaml (text), cbor (binary), or smile (binary)                                                                              |
-   |                 |                 |                               |                                                                                                                                                      |
-   |                 |                 |                               | If none of these four formats is specified, the result will be returned in a table.                                                                  |
-   +-----------------+-----------------+-------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | h               | String          | None specified (all)          | Column names to be displayed in the returned table.                                                                                                  |
-   |                 |                 |                               |                                                                                                                                                      |
-   |                 |                 |                               | If you wish to display only some of the columns, specify their names and separate them with a commas (,), for example, **h=index,uuid,delete.time**. |
-   +-----------------+-----------------+-------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------+
+   +-----------------+-----------------+-------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Parameter       | Type            | Default Value                 | Description                                                                                                                                         |
+   +=================+=================+===============================+=====================================================================================================================================================+
+   | v               | Boolean         | false                         | Whether the returned table will have a header.                                                                                                      |
+   |                 |                 |                               |                                                                                                                                                     |
+   |                 |                 |                               | The value can be:                                                                                                                                   |
+   |                 |                 |                               |                                                                                                                                                     |
+   |                 |                 |                               | -  **true**: display the table header.                                                                                                              |
+   |                 |                 |                               | -  **false**: not to display the table header.                                                                                                      |
+   +-----------------+-----------------+-------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
+   | s               | String          | N/A                           | Index sorting field.                                                                                                                                |
+   |                 |                 |                               |                                                                                                                                                     |
+   |                 |                 |                               | The value can be:                                                                                                                                   |
+   |                 |                 |                               |                                                                                                                                                     |
+   |                 |                 |                               | -  **index**: Sorts indexes by index name.                                                                                                          |
+   |                 |                 |                               | -  **uuid**: Sorts indexes by index UUID.                                                                                                           |
+   |                 |                 |                               | -  **pri**: Sorts indexes by their number of primary shards.                                                                                        |
+   |                 |                 |                               | -  **rep**: Sorts indexes by their number of replica shards.                                                                                        |
+   |                 |                 |                               | -  **trash.ts**: Sorts indexes by the timestamp of when they were moved to the recycle bin.                                                         |
+   |                 |                 |                               | -  **delete.time**: Sorts indexes by their remaining retention period in the recycle bin.                                                           |
+   +-----------------+-----------------+-------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
+   | format          | String          | None specified (table format) | The format of the returned result.                                                                                                                  |
+   |                 |                 |                               |                                                                                                                                                     |
+   |                 |                 |                               | Value range: json (text), yaml (text), cbor (binary), or smile (binary)                                                                             |
+   |                 |                 |                               |                                                                                                                                                     |
+   |                 |                 |                               | If none of these four formats is specified, the result will be returned in a table.                                                                 |
+   +-----------------+-----------------+-------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
+   | h               | String          | None specified (all)          | Column names to be displayed in the returned table.                                                                                                 |
+   |                 |                 |                               |                                                                                                                                                     |
+   |                 |                 |                               | If you wish to display only some of the columns, specify their names and separate them with a comma (,), for example, **h=index,uuid,delete.time**. |
+   +-----------------+-----------------+-------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
 
 The following is an example of the output.
 

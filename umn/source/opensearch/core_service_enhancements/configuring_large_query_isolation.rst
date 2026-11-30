@@ -32,7 +32,7 @@ How the Feature Works
 Constraints
 -----------
 
-Only OpenSearch 2.19.0 supports large query isolation, which is enabled by default. The global timeout is disabled by default for large query isolation. You can enable and configure it via an API when necessary. Any change takes effect immediately.
+Large query isolation is supported only for OpenSearch 2.19.0 or 3.4.0 (image version 3.4.0_26.6.0_xxx or later). The feature is **enabled by default** for these versions. The global timeout is disabled by default for large query isolation. You can enable and configure it via an API when necessary. Any change takes effect immediately.
 
 Logging In to OpenSearch Dashboards
 -----------------------------------
@@ -121,7 +121,7 @@ Large query isolation places large queries in an isolation pool, where they may 
       |                                   |                 |                 | Lowering this value will cause more queries to be placed into the isolation pool, which will increase its memory usage. If you do lower this value, you should also increase the values of **search.isolator.memory.pool.limit** and **search.isolator.count.limit**, so that the isolation pool can hold more queries. This helps avoid triggering the circuit breaker mechanism due to resource exhaustion (for example, frequent query cancellation). |
       +-----------------------------------+-----------------+-----------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
-#. Configure the resource usage thresholds for triggering query cancellation.
+#. Configure the resource usage thresholds for triggering query cancelation.
 
    .. code-block:: text
 

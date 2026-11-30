@@ -5,12 +5,10 @@
 Security Settings
 =================
 
--  :ref:`Creating Users for a Cluster and Granting Cluster Access <css_01_0329>`
--  :ref:`Configuring LDAP Authentication <css_01_0248>`
+-  :ref:`Creating Cluster Users and Granting Permissions <css_01_0329>`
 
 .. toctree::
    :maxdepth: 1
    :hidden: 
 
-   creating_users_for_a_cluster_and_granting_cluster_access
-   configuring_ldap_authentication
+   creating_cluster_users_and_granting_permissions

@@ -30,7 +30,7 @@ Constraints
 
 -  The dimensions of the ingested vectors must strictly match the **dimension** defined during index creation.
 -  Base64 encoding must use the little-endian byte order. Otherwise, parsing errors may occur.
--  Use offline index building only when there are no real-time query requirements; and for Elasticsearch clusters, the image version is 7.10.2_24.3.3_x.x.x or later, or for OpenSearch clusters, the version is 2.19.0.
+-  Use offline index building only when there are no real-time query requirements; and for Elasticsearch clusters, the image version is 7.10.2_24.3.3_x.x.x or later, or for OpenSearch clusters, the version is 2.19.0 or 3.4.0 (image version 3.4.0_26.6.0_xxx or later).
 
 Importing a Single Record
 -------------------------
@@ -93,7 +93,7 @@ If lazy_indexing is enabled, offline index building must be performed after data
 
 .. caution::
 
-   Use offline index building only when there are no real-time query requirements; and for Elasticsearch clusters, the image version is 7.10.2_24.3.3_x.x.x or later, or for OpenSearch clusters, the version is 2.19.0.
+   Use offline index building only when there are no real-time query requirements; and for Elasticsearch clusters, the image version is 7.10.2_24.3.3_x.x.x or later, or for OpenSearch clusters, the version is 2.19.0 or 3.4.0 (image version 3.4.0_26.6.0_xxx or later).
 
 Offline index building consists of two steps:
 

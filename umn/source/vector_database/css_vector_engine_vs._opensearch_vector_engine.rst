@@ -5,7 +5,7 @@
 CSS Vector Engine vs. OpenSearch Vector Engine
 ==============================================
 
-To enable efficient retrieval of massive high-dimensional vector data for AI search systems, CSS provides two vector search engines: the CSS vector engine, built on proprietary technologies, and the OpenSearch vector engine, which is fully compatible with OpenSearch community standards. This topic compares the two engines in terms of features, technical capabilities, APIs, and query syntax, helping you choose the most suitable engine for your needs.
+To enable efficient retrieval of massive high-dimensional vector data for AI search systems, CSS provides two vector search engines: the CSS vector engine built on proprietary technologies, and the OpenSearch vector engine, which is fully compatible with OpenSearch community standards. This topic compares the two engines in terms of features, technical capabilities, APIs, and query syntax, helping you choose the most suitable engine for your needs.
 
 Features
 --------
@@ -22,7 +22,7 @@ Features
    | When to use                | To enjoy the high performance, stability, and out-of-the-box experience that CSS delivers                                                                                 | To maintain full compatibility with the open-source community                                                                                                                                                                                               |
    +----------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | Supported cluster versions | -  Elasticsearch: 7.6.2 and 7.10.2                                                                                                                                        | All OpenSearch versions                                                                                                                                                                                                                                     |
-   |                            | -  OpenSearch: 1.3.6 and 2.19.0                                                                                                                                           |                                                                                                                                                                                                                                                             |
+   |                            | -  OpenSearch: 1.3.6, 2.19.0, and 3.4.0 (image version 3.4.0_26.6.0_xxx or later)                                                                                         |                                                                                                                                                                                                                                                             |
    +----------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | Details                    | :ref:`Procedure <css_01_0118>`                                                                                                                                            | `Vector search <https://docs.opensearch.org/latest/vector-search/>`__                                                                                                                                                                                       |
    +----------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -30,7 +30,7 @@ Features
 Similarities
 ------------
 
--  Algorithm support: Both engines support mainstream vector indexing algorithms such as HNSW, IVF, PQ, and SQ.
+-  Algorithm support: Both engines support vector indexing algorithms such as HNSW and IVF, as well as quantization algorithms such as PQ and SQ.
 -  Query support: Both engines support vector query, pre-filtering query, and hybrid query.
 -  Performance requirements: Both engines implement core computational logic in C++ and require large memory configurations to deliver optimal performance.
 

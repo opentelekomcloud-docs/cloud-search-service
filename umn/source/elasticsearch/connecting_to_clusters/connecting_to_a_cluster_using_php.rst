@@ -5,7 +5,7 @@
 Connecting to a Cluster Using PHP
 =================================
 
-In big data search and analytics scenarios, developers often need to use programming languages to work with Elasticsearch clusters. However, the direct use of Elasticsearch's HTTP APIs can involve complex and error-prone coding. To simplify development, CSS Elasticsearch supports the official Elasticsearch PHP client. The client library (elasticsearch-php) provides comprehensive encapsulation of Elasticsearch APIs, enabling developers to perform index management, CRUD (Create, Read, Update, Delete) operations, and document searches through native PHP APIs.
+In big data search and analytics scenarios, developers traditionally rely on programming languages to work with Elasticsearch clusters. However, the direct use of Elasticsearch's HTTP APIs can involve complex and error-prone coding. To simplify development, CSS Elasticsearch supports the official Elasticsearch PHP client. The client library (elasticsearch-php) provides comprehensive encapsulation of Elasticsearch APIs, enabling developers to perform index management, CRUD (Create, Read, Update, Delete) operations, and document searches through native PHP APIs.
 
 Prerequisites
 -------------

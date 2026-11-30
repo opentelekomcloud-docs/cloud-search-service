@@ -17,7 +17,7 @@ Perform the following operations:
 
 .. caution::
 
-   If your CSS clusters do not have the security mode enabled, do not allow public network access to them via the NAT gateway. Otherwise, your data will be exposed to the Internet.
+   Do not configure a NAT gateway for CSS clusters with security mode disabled. Doing so exposes your data to the public internet.
 
 .. _en-us_topic_0000001933318494__en-us_topic_0182065775_section9324115816273:
 

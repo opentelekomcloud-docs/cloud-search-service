@@ -167,7 +167,7 @@ Configuring an ISM Policy
         }
       }
 
-   The index above is the URL code of **<test-{now/d}-000001>**. By default, the index name contains the creation date. For example, if an index was created on 2022-06-02, the index name is **test-2022.06.02-000001**.
+   The index name above is the result of URL-coding **<test-{now/d}-000001>**. By default, the index name contains the creation date. For example, if an index was created on 2022-06-02, the index name is **test-2022.06.02-000001**.
 
 #. Write in data. The alias **log_alias** is used during data writes, and **log_alias** always points to the last index.
 

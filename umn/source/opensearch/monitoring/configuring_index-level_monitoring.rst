@@ -19,7 +19,7 @@ Index monitoring tracks the status and performance of each index in an OpenSearc
 Constraints
 -----------
 
--  Only OpenSearch 2.19.0 supports index monitoring.
+-  Index-level monitoring is supported only in OpenSearch 2.19.0 and 3.4.0 (image version 3.4.0_26.6.0_xxx or later).
 -  Do not create regular indexes with their names starting with **monitoring-eye-css-\***. Doing so may interfere with the collection of index monitoring data.
 -  Do not delete the **monitoring-eye-css-[yyyy-mm-dd]** index or its associated index pattern. Otherwise, index monitoring data will be unavailable.
 
@@ -188,9 +188,9 @@ Example response:
    +----------------+-----------------------------------------------------------------+
    | status         | Index status within the queried period.                         |
    +----------------+-----------------------------------------------------------------+
-   | pri            | The number of index shards within the queried period.           |
+   | pri            | The number of primary shards within the queried period.         |
    +----------------+-----------------------------------------------------------------+
-   | rep            | The number of index replicas within the queried period.         |
+   | rep            | The number of replica shards within the queried period.         |
    +----------------+-----------------------------------------------------------------+
    | init           | The number of initialized indexes within the queried period.    |
    +----------------+-----------------------------------------------------------------+
